@@ -1,0 +1,6 @@
+{
+  "name": "Bài 3: Làng quân giới và những hỏa lực tên tuổi!",
+  "description": "Tại thung lũng xanh Z129 và thung lũng đạn Z113, trí tuệ, sức sáng tạo và sự bền bỉ của các thế hệ kỹ sư, công nhân quân giới đang góp phần hiện thực hóa mục tiêu tự chủ hỏa lực.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

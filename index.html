@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 3: Làng quân giới và những hỏa lực tên tuổi! | Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực</title>
+  <meta name="description" content="Tại thung lũng xanh Z129 và thung lũng đạn Z113, trí tuệ, sức sáng tạo và sự bền bỉ của các thế hệ kỹ sư, công nhân quân giới đang góp phần hiện thực hóa mục tiêu tự chủ hỏa lực.">
+  <meta property="og:title" content="Bài 3: Làng quân giới và những hỏa lực tên tuổi! | Công nghiệp quốc phòng Việt Nam - Sức mạnh nội lực">
+  <meta property="og:description" content="Tại thung lũng xanh Z129 và thung lũng đạn Z113, trí tuệ, sức sáng tạo và sự bền bỉ của các thế hệ kỹ sư, công nhân quân giới đang góp phần hiện thực hóa mục tiêu tự chủ hỏa lực.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Preconnect & Google Fonts: Merriweather, Be Vietnam Pro, Chakra Petch (Vietnamese supported) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Chakra+Petch:wght@500;600;700&amp;family=Merriweather:ital,wght@0,700;0,900;1,700&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Merriweather"', 'Georgia', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            tech: ['"Chakra Petch"', 'monospace'],
+          },
+          colors: {
+            'z129-bg': '#EEF3EC',
+            'z113-bg': '#F5F1E8',
+            'forest-dark': '#1F3A2E',
+            'moss-warm': '#26392F',
+            'ink-primary': '#1B241E',
+            'ivory-text': '#F4F5EE',
+            'fire-copper': '#C85A28',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- GSAP & ScrollTrigger (deferred for faster initial paint) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg-z129: #EEF3EC;
+      --bg-z113: #F5F1E8;
+      --forest: #1F3A2E;
+      --moss: #26392F;
+      --ink: #1B241E;
+      --ivory: #F4F5EE;
+      --accent: #C85A28;
+    }
+
+    html {
+      height: auto;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background-color: var(--bg-z129);
+      color: var(--ink);
+      height: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* MacBook / Safari: prevent Grid & Flexbox children from blowing out columns */
+    .grid > *,
+    .flex > * {
+      min-width: 0;
+    }
+
+    /* Safe text wrapping for long URLs or unbroken strings */
+    p, figcaption, blockquote, h1, h2, h3, a {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* Safari fallback for backdrop-filter on lightbox */
+    .lightbox-backdrop {
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+
+    /* CMS iframe-resizer compatibility: avoid vh feedback loops & double scrollbars */
+    html.is-embedded-iframe,
+    html.is-embedded-iframe body {
+      height: auto !important;
+      min-height: 0 !important;
+      overflow-y: visible;
+    }
+
+    html.is-embedded-iframe #hero-section {
+      min-height: 680px !important;
+    }
+
+    html.is-embedded-iframe .hero-vh-cap {
+      max-height: 680px !important;
+    }
+
+    /* Editorial prose rules */
+    .article-col {
+      max-width: 710px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .prose-body p,
+    .box-justify p {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-size: 18px;
+      line-height: 1.85;
+      text-align: justify;
+      hyphens: none;
+      -webkit-hyphens: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .prose-body p:last-child,
+    .box-justify p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sapo-text {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      font-size: 20px;
+      line-height: 1.8;
+      text-align: justify;
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+
+    @media (max-width: 639px) {
+      .prose-body p,
+      .box-justify p {
+        font-size: 16.5px;
+        line-height: 1.8;
+      }
+      .sapo-text {
+        font-size: 18px;
+        line-height: 1.75;
+      }
+    }
+
+    /* Drop cap for section openings */
+    .drop-cap::first-letter {
+      font-family: 'Merriweather', Georgia, serif;
+      float: left;
+      font-size: 4.15rem;
+      line-height: 0.82;
+      font-weight: 900;
+      color: #C85A28;
+      padding-right: 0.75rem;
+      padding-top: 0.35rem;
+    }
+
+    /* Graceful fallback only when an image asset is unavailable */
+    .img-fallback-card {
+      background: linear-gradient(135deg, rgba(31, 58, 46, 0.92), rgba(38, 57, 47, 0.96));
+      color: #F4F5EE;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.25rem;
+      min-height: 220px;
+    }
+
+    /* === HERO POSTER PHƯƠNG ÁN 3 === */
+    .hero-poster-bg {
+      background:
+        radial-gradient(ellipse 75% 60% at 50% 34%, #264839 0%, #1B3328 52%, #13251D 100%);
+    }
+
+    .hero-poster-vignette {
+      background:
+        radial-gradient(ellipse 62% 56% at 50% 44%, rgba(15, 31, 24, 0.72) 0%, rgba(18, 36, 28, 0.30) 68%, rgba(12, 24, 18, 0.62) 100%);
+    }
+
+    .hero-gold-title {
+      display: block;
+      background: linear-gradient(180deg, #FFF8E3 15%, #ECC879 52%, #C08E3A 85%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding: 0.22em 0.08em 0.16em;
+      line-height: 1.18 !important;
+      overflow: visible;
+      filter: drop-shadow(0 6px 20px rgba(8, 18, 13, 0.78));
+    }
+
+    .hero-copper-subtitle {
+      display: block;
+      background: linear-gradient(180deg, #FFAC78 16%, #E57239 54%, #B94E1E 86%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding: 0.24em 0.08em 0.18em;
+      line-height: 1.24 !important;
+      overflow: visible;
+      filter: drop-shadow(0 5px 16px rgba(8, 18, 13, 0.72));
+    }
+
+    /* Khung ảnh tư liệu có 4 góc nẹp đồng */
+    .poster-photo-card {
+      position: relative;
+      background: #E8E3D5;
+      padding: 6px;
+      border-radius: 4px;
+      box-shadow: 0 22px 44px -10px rgba(8, 18, 13, 0.65), 0 0 0 1px rgba(212, 175, 106, 0.45);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    .poster-photo-card:hover {
+      box-shadow: 0 28px 54px -8px rgba(8, 18, 13, 0.8), 0 0 0 1.5px #E2BA6C;
+    }
+
+    .brass-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .brass-corner::before,
+    .brass-corner::after {
+      content: "";
+      position: absolute;
+      background: linear-gradient(135deg, #F3D999, #B58436);
+    }
+    .brass-tl { top: -2px; left: -2px; }
+    .brass-tl::before { top: 0; left: 0; width: 18px; height: 3px; }
+    .brass-tl::after { top: 0; left: 0; width: 3px; height: 18px; }
+
+    .brass-tr { top: -2px; right: -2px; }
+    .brass-tr::before { top: 0; right: 0; width: 18px; height: 3px; }
+    .brass-tr::after { top: 0; right: 0; width: 3px; height: 18px; }
+
+    .brass-bl { bottom: -2px; left: -2px; }
+    .brass-bl::before { bottom: 0; left: 0; width: 18px; height: 3px; }
+    .brass-bl::after { bottom: 0; left: 0; width: 3px; height: 18px; }
+
+    .brass-br { bottom: -2px; right: -2px; }
+    .brass-br::before { bottom: 0; right: 0; width: 18px; height: 3px; }
+    .brass-br::after { bottom: 0; right: 0; width: 3px; height: 18px; }
+
+    /* Vạch thước kỹ thuật dọc theo viền ngoài */
+    .ruler-ticks-h {
+      background-image: repeating-linear-gradient(
+        to right,
+        rgba(226, 186, 108, 0.45) 0px,
+        rgba(226, 186, 108, 0.45) 1px,
+        transparent 1px,
+        transparent 8px
+      );
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#C85A28] selection:text-[#F4F5EE]">
+
+  <!-- =========================================================
+       0. HERO SECTION — PHƯƠNG ÁN 3: POSTER TẠP CHÍ & KHUNG ẢNH TRƯỢT
+  ========================================================== -->
+  <section id="hero-section" class="hero-poster-bg relative min-h-screen w-full flex flex-col justify-center gap-6 sm:gap-8 overflow-hidden text-[#F4F5EE] px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
+
+    <!-- Hình minh họa nền: Bản vẽ kỹ thuật cắt bổ ngòi đạn cận đích, UAV chiến thuật, đạn cao xạ 14,5mm & địa hình Việt Bắc -->
+    <img id="hero-bg-illustration"
+         src="./public/hero_blueprint_z129_z113_1796805951638.jpg" width="1376" height="768"
+         alt=""
+         aria-hidden="true"
+         fetchpriority="high"
+         decoding="async"
+         referrerpolicy="no-referrer"
+         class="absolute inset-0 w-full h-full object-cover object-center opacity-[0.30] pointer-events-none select-none">
+
+    <!-- Lớp phủ tối nhẹ vùng tâm để tiêu đề vàng đồng và 3 khung ảnh nổi bật -->
+    <div class="hero-poster-vignette pointer-events-none absolute inset-0"></div>
+
+    <!-- Khung viền kép đặc san + vạch thước kỹ thuật -->
+    <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-[#D4AF6A]/40 rounded-sm z-10">
+      <div class="absolute inset-1.5 border border-[#D4AF6A]/20"></div>
+      <!-- Vạch thước trên & dưới -->
+      <div class="hidden sm:block absolute top-0 left-12 w-36 h-2 ruler-ticks-h"></div>
+      <div class="hidden sm:block absolute top-0 right-12 w-36 h-2 ruler-ticks-h"></div>
+      <div class="hidden sm:block absolute bottom-0 left-12 w-36 h-2 ruler-ticks-h"></div>
+      <div class="hidden sm:block absolute bottom-0 right-12 w-36 h-2 ruler-ticks-h"></div>
+      <!-- Hoa thị kỹ thuật góc dưới phải -->
+      <svg class="hidden sm:block absolute bottom-3 right-3 w-5 h-5 text-[#D4AF6A]/55" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8 Z"></path>
+      </svg>
+    </div>
+
+    <!-- 1. NHÃN CHUYÊN ĐỀ TRÊN CÙNG -->
+    <div class="hero-stagger relative z-10 flex flex-col items-center text-center pt-2 sm:pt-3">
+      <div class="inline-flex items-center gap-2.5 px-5 sm:px-7 py-2 bg-[#162C22]/90 border border-[#D4AF6A]/60 rounded-sm shadow-lg">
+        <span class="text-[#E2BA6C] text-xs">★</span>
+        <span class="font-tech text-[11px] sm:text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-[#F3DFB0]">
+          CÔNG NGHIỆP QUỐC PHÒNG VIỆT NAM - SỨC MẠNH NỘI LỰC
+        </span>
+        <span class="text-[#E2BA6C] text-xs">★</span>
+      </div>
+    </div>
+
+    <!-- 2. CỤM TIÊU ĐỀ TRUNG TÂM -->
+    <div class="hero-stagger relative z-10 max-w-5xl mx-auto text-center my-3 sm:my-4 px-2 overflow-visible">
+      <!-- BÀI 3 -->
+      <div class="flex items-center justify-center gap-4 mb-2 sm:mb-3">
+        <span class="h-[1px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-[#D4AF6A]/80"></span>
+        <span class="font-serif font-bold text-base sm:text-xl tracking-[0.22em] uppercase text-[#E8CB8B] py-1">
+          BÀI 3
+        </span>
+        <span class="h-[1px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-[#D4AF6A]/80"></span>
+      </div>
+
+      <!-- H1: Hai sắc độ Vàng Đồng & Cam Hỏa Lực -->
+      <h1 class="font-serif font-black uppercase tracking-[0.02em] overflow-visible">
+        <span class="hero-gold-title block text-[2.25rem]/[1.18] sm:text-[3.6rem]/[1.18] lg:text-[4.4rem]/[1.18]">
+          LÀNG QUÂN GIỚI
+        </span>
+        <span class="hero-copper-subtitle block text-[1.45rem]/[1.24] sm:text-[2.2rem]/[1.24] lg:text-[2.7rem]/[1.24] -mt-2 sm:-mt-3">
+          VÀ NHỮNG HỎA LỰC TÊN TUỔI!
+        </span>
+      </h1>
+    </div>
+
+    <!-- 3. BỘ 3 KHUNG ẢNH THẬT XẾP LỆCH TẦNG (PARALLAX 3D KHI CUỘN) -->
+    <div class="relative z-20 max-w-6xl mx-auto w-full px-3 sm:px-6 mt-2 mb-2">
+      <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-6 md:gap-0">
+
+        <!-- ẢNH 1 (TRÁI - NGHIÊNG NHẸ -2.5deg): Toàn cảnh Z129 -->
+        <figure id="hero-card-left" class="md:col-span-4 md:-mr-5 z-10 md:-rotate-[2.5deg] hover:z-30 hover:rotate-0 transition-all duration-500">
+          <div class="poster-photo-card cursor-pointer group"
+               data-lightbox
+               data-src="./public/Mo%CC%A3%CC%82t%20go%CC%81c%20la%CC%80ng%20qua%CC%82n%20gio%CC%9B%CC%81i%20nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg"
+               data-caption="Toàn cảnh Nhà máy Z129 giữa thung lũng xanh Việt Bắc. Ảnh: HOÀNG TRIỀU">
+            <span class="brass-corner brass-tl"></span>
+            <span class="brass-corner brass-tr"></span>
+            <span class="brass-corner brass-bl"></span>
+            <span class="brass-corner brass-br"></span>
+            <div class="overflow-hidden aspect-[4/3] bg-[#162C22]">
+              <img src="./public/Mo%CC%A3%CC%82t%20go%CC%81c%20la%CC%80ng%20qua%CC%82n%20gio%CC%9B%CC%81i%20nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" width="1500" height="844"
+                   alt="Toàn cảnh Nhà máy Z129 giữa thung lũng Việt Bắc"
+                   fetchpriority="high" decoding="async"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            </div>
+          </div>
+        </figure>
+
+        <!-- ẢNH 2 (GIỮA - TÂM ĐIỂM LỚN HƠN, NỔI TRÊN): Các sản phẩm nổi bật tại Z113 -->
+        <figure id="hero-card-center" class="md:col-span-4 z-20 md:scale-[1.08] hover:z-30 transition-all duration-500">
+          <div class="poster-photo-card cursor-pointer group"
+               data-lightbox
+               data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_4.jpg"
+               data-caption="Các sản phẩm nổi bật tại nhà máy z113. Ảnh Hoàng Triều">
+            <span class="brass-corner brass-tl"></span>
+            <span class="brass-corner brass-tr"></span>
+            <span class="brass-corner brass-bl"></span>
+            <span class="brass-corner brass-br"></span>
+            <div class="overflow-hidden aspect-[4/3] bg-[#162C22]">
+              <img src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_4.jpg" width="1500" height="1001"
+                   alt="Các sản phẩm nổi bật tại nhà máy z113. Ảnh Hoàng Triều"
+                   fetchpriority="high" decoding="async"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            </div>
+          </div>
+        </figure>
+
+        <!-- ẢNH 3 (PHẢI - NGHIÊNG NHẸ +2.5deg): Dây chuyền tổng lắp đạn Z113 -->
+        <figure id="hero-card-right" class="md:col-span-4 md:-ml-5 z-10 md:rotate-[2.5deg] hover:z-30 hover:rotate-0 transition-all duration-500">
+          <div class="poster-photo-card cursor-pointer group"
+               data-lightbox
+               data-src="./public/Co%CC%82ng%20nha%CC%82n%20Nha%CC%80%20ma%CC%81y%20Z113%20(To%CC%82%CC%89ng%20cu%CC%A3c%20Co%CC%82ng%20nghie%CC%A3%CC%82p%20quo%CC%82%CC%81c%20pho%CC%80ng)%20tie%CC%82%CC%81n%20ha%CC%80nh%20to%CC%82%CC%89ng%20la%CC%86%CC%81p%20%C4%91a%CC%A3n.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_11.jpg"
+               data-caption="Dây chuyền tổng lắp đạn tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+            <span class="brass-corner brass-tl"></span>
+            <span class="brass-corner brass-tr"></span>
+            <span class="brass-corner brass-bl"></span>
+            <span class="brass-corner brass-br"></span>
+            <div class="overflow-hidden aspect-[4/3] bg-[#162C22]">
+              <img src="./public/Co%CC%82ng%20nha%CC%82n%20Nha%CC%80%20ma%CC%81y%20Z113%20(To%CC%82%CC%89ng%20cu%CC%A3c%20Co%CC%82ng%20nghie%CC%A3%CC%82p%20quo%CC%82%CC%81c%20pho%CC%80ng)%20tie%CC%82%CC%81n%20ha%CC%80nh%20to%CC%82%CC%89ng%20la%CC%86%CC%81p%20%C4%91a%CC%A3n.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_11.jpg" width="1500" height="1051"
+                   alt="Dây chuyền tổng lắp đạn tại Nhà máy Z113"
+                   fetchpriority="high" decoding="async"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            </div>
+          </div>
+        </figure>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- =========================================================
+       MAIN SCROLL MORPH CONTAINER (#EEF3EC -> #F5F1E8)
+  ========================================================== -->
+  <main id="morph-container" class="bg-[#EEF3EC] text-[#1B241E] transition-colors duration-700">
+
+    <!-- =======================================================
+         SAPO (Trên nền #EEF3EC, cỡ 20px, căn đều 2 bên)
+    ======================================================== -->
+    <section id="sapo" class="pt-14 pb-10 px-5 sm:px-8">
+      <div class="article-col border-t-2 border-[#C85A28] pt-8">
+        <p class="sapo-text font-medium text-[#1B241E]">
+          Có những sản phẩm của ngành quân giới nằm gọn trong lòng bàn tay nhưng lại đòi hỏi nhiều năm nghiên cứu, thử nghiệm và kiểm chứng. Tại thung lũng xanh Z129 và “thung lũng đạn” Z113, trí tuệ, sức sáng tạo và sự bền bỉ của các thế hệ kỹ sư, công nhân quân giới đang góp phần hiện thực hóa mục tiêu tự chủ hỏa lực - yếu tố quan trọng bảo đảm sức mạnh chiến đấu và khả năng chủ động của quân đội trong mọi tình huống.
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         MỤC 1: Ba tuần cách ly để tầm sư (nền #EEF3EC)
+    ======================================================== -->
+    <section id="muc-1-z129" class="pb-16">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-6 pb-10">
+        <div class="relative overflow-hidden rounded-2xl bg-[#1F3A2E] text-[#F4F5EE] px-6 py-8 sm:px-10 sm:py-10 shadow-xl border-l-4 border-[#C85A28]">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.07]" viewBox="0 0 900 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="none" stroke="#F4F5EE" stroke-width="1.2">
+              <path d="M-40 60 C 180 10, 380 120, 620 50 C 760 10, 840 80, 940 40"></path>
+              <path d="M-40 140 C 180 90, 380 200, 620 130 C 760 90, 840 160, 940 120"></path>
+              <path d="M-40 210 C 180 160, 380 250, 620 190 C 760 150, 840 220, 940 180"></path>
+            </g>
+          </svg>
+          <div class="relative z-10">
+            <h2 class="font-serif font-black text-3xl sm:text-5xl text-[#F4F5EE] leading-[1.18] tracking-tight">
+              Ba tuần cách ly để tầm sư
+            </h2>
+            <div class="w-16 h-1 bg-[#C85A28] mt-5 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VỊ TRÍ 1: Ảnh tràn lề mở mục (1 ảnh) -->
+      <figure class="max-w-6xl mx-auto px-4 sm:px-6 mb-12">
+        <div class="shutter-reveal overflow-hidden rounded-xl shadow-lg cursor-pointer group relative" data-lightbox data-src="./public/Mo%CC%A3%CC%82t%20go%CC%81c%20la%CC%80ng%20qua%CC%82n%20gio%CC%9B%CC%81i%20nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" data-caption="Một góc làng quân giới Nhà máy Z129 giữa núi đồi Việt Bắc. Ảnh: HOÀNG TRIỀU">
+          <img src="./public/Mo%CC%A3%CC%82t%20go%CC%81c%20la%CC%80ng%20qua%CC%82n%20gio%CC%9B%CC%81i%20nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" width="1500" height="844" alt="Một góc làng quân giới Nhà máy Z129" loading="lazy" decoding="async" class="hero-vh-cap w-full h-auto max-h-[75vh] object-cover group-hover:scale-[1.02] transition-transform duration-500">
+          <span class="absolute bottom-3 right-3 bg-[#1F3A2E]/85 text-[#F4F5EE] p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          </span>
+        </div>
+        <figcaption class="mt-3 text-sm text-[#1B241E]/75 font-medium flex items-center gap-2">
+          <span class="w-4 h-[1px] bg-[#C85A28]"></span>
+          Một góc làng quân giới Nhà máy Z129. Ảnh: HOÀNG TRIỀU
+        </figcaption>
+      </figure>
+
+      <!-- Đoạn 1 -->
+      <div class="article-col px-5 sm:px-8 prose-body">
+        <p class="drop-cap">
+          Giữa núi đồi Việt Bắc, Nhà máy Z129 được ví như một thung lũng xanh. Nơi đây ghi dấu nhiều câu chuyện về tinh thần ham học hỏi, khát vọng làm chủ công nghệ của những người lính quân giới. Năm 2020, dịch Covid-19 gây xáo trộn nhiều hoạt động, một nhóm kỹ sư Nhà máy Z129 đứng trước tình huống không dễ xử lý. Đơn vị đang tiếp nhận dự án chuyển giao công nghệ sản xuất ngòi đạn pháo hiện đại (gồm ngòi cận đích và ngòi cơ khí chạm nổ) từ các chuyên gia châu Âu. Thời điểm này, sau khi nhập cảnh Việt Nam, các chuyên gia phải thực hiện cách ly y tế. Nếu đợi hết thời gian cách ly mới bắt đầu làm việc, tiến độ dự án sẽ bị ảnh hưởng, thời gian tiếp xúc trực tiếp với chuyên gia bị rút ngắn.
+        </p>
+
+        <!-- Đoạn 2 -->
+        <p>
+          Trung tá, tiến sĩ Cao Văn Dương, khi ấy là quản đốc phân xưởng, trực tiếp phụ trách dự án, cùng đội ngũ kỹ thuật đưa ra một lựa chọn đặc biệt: tình nguyện đi… cách ly cùng các chuyên gia châu Âu. Suốt 3 tuần, những người kỹ sư quân giới cùng ăn, cùng ở, cùng làm việc và học tập với các chuyên gia. Khoảng thời gian tưởng chừng gián đoạn công việc lại trở thành những ngày học nghề khó quên. Anh Dương nhớ lại, các chuyên gia rất ấn tượng trước tinh thần ham học hỏi của đội ngũ kỹ sư Việt Nam và tận tình chia sẻ kiến thức chuyên môn, kinh nghiệm thực tiễn. Ngay cả khi đã về nước, các chuyên gia vẫn khâu nối để hỗ trợ về kỹ thuật. Những kỹ sư tham gia dự án ngày ấy dần trở thành lực lượng nòng cốt trong nghiên cứu, phát triển những sản phẩm mới của nhà máy.
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 2: Nhân vật Trung tá, TS Cao Văn Dương (1 ảnh) -->
+      <div class="max-w-3xl mx-auto px-5 sm:px-8 my-10">
+        <figure>
+          <div class="shutter-reveal overflow-hidden rounded-xl shadow-md cursor-pointer group relative bg-[#1F3A2E]/5" data-lightbox data-src="./public/Trung%20ta%CC%81%20Cao%20Va%CC%86n%20Du%CC%9Bo%CC%9Bng,%20hie%CC%A3%CC%82n%20la%CC%80%20Pho%CC%81%20Tru%CC%9Bo%CC%9B%CC%89ng%20pho%CC%80ng%20Ky%CC%83%20thua%CC%A3%CC%82t%20co%CC%82ng%20nghe%CC%A3%CC%82%20Nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_1.jpg" data-caption="Trung tá, TS Cao Văn Dương, Phó Trưởng phòng Kỹ thuật công nghệ Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+            <img src="./public/Trung%20ta%CC%81%20Cao%20Va%CC%86n%20Du%CC%9Bo%CC%9Bng,%20hie%CC%A3%CC%82n%20la%CC%80%20Pho%CC%81%20Tru%CC%9Bo%CC%9B%CC%89ng%20pho%CC%80ng%20Ky%CC%83%20thua%CC%A3%CC%82t%20co%CC%82ng%20nghe%CC%A3%CC%82%20Nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_1.jpg" width="1500" height="1000" alt="Trung tá Cao Văn Dương, Phó Trưởng phòng Kỹ thuật công nghệ Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-[1.03] transition-transform duration-500">
+          </div>
+          <figcaption class="mt-2.5 text-sm text-[#1B241E]/80">
+            Trung tá, TS Cao Văn Dương, Phó Trưởng phòng Kỹ thuật công nghệ Nhà máy Z129. Ảnh: HOÀNG TRIỀU
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Đoạn 3 & 4 -->
+      <div class="article-col px-5 sm:px-8 prose-body">
+        <p>
+          Ở tuổi 37, Trung tá Cao Văn Dương, Phó Trưởng phòng Kỹ thuật công nghệ Nhà máy Z129, đã có 8 năm gắn bó với ngành quân giới. Anh được đào tạo chuyên ngành tự động hóa sản xuất tại Liên bang Nga. Sau hơn 9 năm học tập và nghiên cứu, năm 2018, anh trở về nước với học vị tiến sĩ. Khoác ba lô về Z129, Cao Văn Dương vùi đầu vào những dự án quan trọng.
+        </p>
+
+        <p>
+          Cầm trên tay chiếc ngòi đạn cận đích cho đạn thả rơi từ UAV (phương tiện bay không người lái) vừa được nghiên cứu, chế tạo, Trung tá Cao Văn Dương say mê giới thiệu về sản phẩm mà anh cùng các đồng đội đã dành nhiều tâm huyết. Được ví như trái tim của quả đạn, ngòi đạn quyết định thời điểm chính xác đạn được kích hoạt và quyết định tính năng của đạn. Khác với ngòi đạn truyền thống phải chạm mục tiêu mới phát nổ, ngòi đạn cận đích áp dụng công nghệ cảm biến điện tử, tự đo khoảng cách và kích nổ ở cự ly tối ưu trước mục tiêu. Qua đó, nâng cao hiệu quả sử dụng đạn dược. Một cơ cấu nhỏ gọn trong lòng bàn tay nhưng tích hợp gần 100 chi tiết cơ khí và điện tử siêu nhỏ, thậm chí có chi tiết chỉ 0,6mm như sợi tóc. Đến nay, sản phẩm đã đạt kết quả bước đầu trong thử nghiệm và là cơ sở để phát triển các dòng ngòi đạn hiện đại hơn.
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 3: ★ NỀN NHẤN ĐẶC BIỆT 1 – “Trái tim của quả đạn” (5 ảnh) -->
+      <section class="relative my-14 py-14 sm:py-20 bg-[#1F3A2E] text-[#F4F5EE] overflow-hidden border-y border-[#C85A28]/40">
+        <!-- Lớp ảnh nền ngòi đạn làm mờ (opacity: 0.14) -->
+        <img src="./public/Cho%CC%82%CC%81t%20qua%CC%81n%20ti%CC%81nh%20ngo%CC%80i%20a%CC%81p%20%C4%91ie%CC%A3%CC%82n%20NAD7.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U5.jpg" width="1500" height="1000" alt="" loading="lazy" decoding="async" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-[0.14] blur-[2px] pointer-events-none">
+        <!-- Topographic SVG (opacity: 0.06) -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.06]" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#F4F5EE" stroke-width="1.2">
+            <path d="M-50 140 C 200 70, 440 220, 720 150 C 980 80, 1120 190, 1280 130"></path>
+            <path d="M-50 260 C 220 190, 460 340, 740 270 C 1000 200, 1140 310, 1280 250"></path>
+            <path d="M-50 380 C 240 310, 480 460, 760 390 C 1020 320, 1160 430, 1280 370"></path>
+            <path d="M-50 510 C 260 440, 500 590, 780 520 C 1040 450, 1180 560, 1280 500"></path>
+          </g>
+        </svg>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+          <!-- Cụm Mosaic 5 ảnh -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Tâm điểm phóng đại -->
+            <figure class="lg:col-span-6 flex flex-col">
+              <div class="shutter-reveal flex-1 overflow-hidden rounded-xl border border-[#C85A28]/50 shadow-xl cursor-pointer group relative" data-lightbox data-src="./public/Cho%CC%82%CC%81t%20qua%CC%81n%20ti%CC%81nh%20ngo%CC%80i%20a%CC%81p%20%C4%91ie%CC%A3%CC%82n%20NAD7.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U5.jpg" data-caption="Chốt quán tính ngòi áp điện NAD7 tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+                <img id="nad7-focal-img" src="./public/Cho%CC%82%CC%81t%20qua%CC%81n%20ti%CC%81nh%20ngo%CC%80i%20a%CC%81p%20%C4%91ie%CC%A3%CC%82n%20NAD7.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U5.jpg" width="1500" height="1000" alt="Chốt quán tính ngòi áp điện NAD7" loading="lazy" decoding="async" class="w-full h-full min-h-[280px] object-cover group-hover:scale-[1.03] transition-transform duration-500">
+              </div>
+              <figcaption class="mt-2.5 text-xs sm:text-sm text-[#F4F5EE]/80">
+                Chốt quán tính ngòi áp điện NAD7. Ảnh: HOÀNG TRIỀU
+              </figcaption>
+            </figure>
+
+            <!-- 4 ảnh cận cảnh nhóm Các loại ngòi tiêu biểu (Chú thích bắt buộc: Nhà máy Z129) -->
+            <div class="lg:col-span-6 grid grid-cols-2 gap-4 shutter-grid">
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_11.jpg" data-caption="Ngòi đạn vỏ nhựa trong suốt giúp quan sát cơ cấu bên trong — sản phẩm của Nhà máy Z129 (Ảnh: HOÀNG TRIỀU)">
+                  <img src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_11.jpg" width="1500" height="1001" alt="Ngòi đạn vỏ nhựa trong suốt Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_13.jpg" data-caption="Cận cảnh ngòi NAĐ-8 trong hộp nhựa trong suốt — sản phẩm của Nhà máy Z129 (Ảnh: HOÀNG TRIỀU)">
+                  <img src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_13.jpg" width="1500" height="1000" alt="Ngòi NAĐ-8 trong hộp nhựa trong suốt Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" data-caption="Cận cảnh ngòi đạn cắt bổ cho thấy bảng mạch và cơ cấu bên trong — sản phẩm của Nhà máy Z129 (Ảnh: HOÀNG TRIỀU)">
+                  <img src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" width="1500" height="1000" alt="Ngòi đạn cắt bổ Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_4.jpg" data-caption="Ngòi VT-29 tiêu biểu do Nhà máy Z129 nghiên cứu, chế tạo — Nhà máy Z129 (Ảnh: HOÀNG TRIỀU)">
+                  <img src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_4.jpg" width="1500" height="1000" alt="Ngòi VT-29 Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Đoạn 5 & 6 -->
+      <div class="article-col px-5 sm:px-8 prose-body">
+        <p>
+          Niềm tự hào trong năm qua của Trung tá Cao Văn Dương và các đồng đội còn là sản phẩm ngòi đạn rocket do Việt Nam lần đầu tiên tự chủ nghiên cứu, sản xuất. Với 54 chi tiết, ngòi đạn này có nhiều lớp và cơ cấu bảo hiểm vô cùng phức tạp. Vỏ bên ngoài được làm bằng nhựa trong suốt để quan sát được các cơ cấu bên trong, có thể phát hiện ngay sai sót khi tổng lắp. Để chế tạo thành công sản phẩm này, đội ngũ kỹ thuật đã trải qua không ít lần thử nghiệm thất bại. Chỉ riêng phần thử nghiệm mở bảo hiểm và kiểm tra độ tin cậy phải thực hiện gần 20 lần mới đạt kết quả. “Do ngòi được lắp lên quả đạn rất đắt nên quy trình thử nghiệm phải được tiến hành cực kỳ khắt khe. Ngòi bắt buộc phải đạt toàn bộ yêu cầu tính năng khi thử nghiệm tĩnh trước khi đưa đi thực nghiệm bắn thật”, Trung tá Cao Văn Dương lý giải.
+        </p>
+
+        <p>
+          Trong thiết kế, chế tạo ngòi đạn, đội ngũ kỹ sư phải giải quyết hàng loạt thách thức về kỹ thuật, công nghệ, đặc biệt là đáp ứng đồng thời hai yêu cầu khắt khe: độ an toàn và độ tin cậy. Sản phẩm phải bảo đảm an toàn trong bảo quản, vận chuyển, sử dụng và hoạt động tin cậy theo yêu cầu thiết kế. Bởi vậy, bên cạnh nghiên cứu, chế tạo, những người kỹ sư ở Z129 còn dành nhiều thời gian cho công tác thử nghiệm, kiểm định chất lượng. Các kỹ sư xây dựng các bài thử nghiệm tĩnh để mô tả hoạt động của ngòi nổ. Khi các bài thử nghiệm tĩnh càng sát, càng mô phỏng đúng thực tế của phát bắn, ngòi được chế tạo mới hiệu quả và càng sát với nhiệm vụ đề ra.
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 4: Dải 4 ảnh ngang (Filmstrip – 4 ảnh) thử nghiệm tĩnh & kiểm định khắt khe -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 my-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-lg shadow cursor-pointer group" data-lightbox data-src="./public/Kie%CC%82%CC%89m%20tra%20ngo%CC%80i%20%C4%91a%CC%A3n%20pha%CC%81o.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_2.jpg" data-caption="Kiểm tra ngòi đạn pháo tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Kie%CC%82%CC%89m%20tra%20ngo%CC%80i%20%C4%91a%CC%A3n%20pha%CC%81o.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_2.jpg" width="1500" height="1001" alt="Kiểm tra ngòi đạn pháo tại Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-lg shadow cursor-pointer group" data-lightbox data-src="./public/Kie%CC%82%CC%89m%20tra%20ngo%CC%80i%20%C4%91a%CC%A3n%20pha%CC%81o.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_4.jpg" data-caption="Kiểm tra ngòi đạn pháo trong phòng thử nghiệm Z129. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Kie%CC%82%CC%89m%20tra%20ngo%CC%80i%20%C4%91a%CC%A3n%20pha%CC%81o.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_4.jpg" width="1500" height="1000" alt="Kiểm tra ngòi đạn pháo tại Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-lg shadow cursor-pointer group" data-lightbox data-src="./public/Kie%CC%82%CC%89m%20tra,%20%C4%91a%CC%81nh%20gia%CC%81%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ngo%CC%80i%20%C4%91a%CC%A3n.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" data-caption="Kiểm tra, đánh giá chất lượng ngòi đạn tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Kie%CC%82%CC%89m%20tra,%20%C4%91a%CC%81nh%20gia%CC%81%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ngo%CC%80i%20%C4%91a%CC%A3n.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" width="1500" height="1001" alt="Kiểm tra, đánh giá chất lượng ngòi đạn" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-lg shadow cursor-pointer group" data-lightbox data-src="./public/Kie%CC%82%CC%89m%20tra,%20%C4%91a%CC%81nh%20gia%CC%81%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ngo%CC%80i%20%C4%91a%CC%A3n.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_2.jpg" data-caption="Kiểm định độ tin cậy của ngòi đạn trước khi xuất xưởng. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Kie%CC%82%CC%89m%20tra,%20%C4%91a%CC%81nh%20gia%CC%81%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ngo%CC%80i%20%C4%91a%CC%A3n.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_2.jpg" width="1500" height="1001" alt="Kiểm định chất lượng ngòi đạn" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+        </div>
+        <p class="mt-2.5 text-sm text-[#1B241E]/75">
+          Công tác thử nghiệm tĩnh, kiểm tra và đánh giá chất lượng ngòi đạn tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 5: Cụm Mosaic 3 ảnh kiểm tra bán thành phẩm & độ tin cậy -->
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 my-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <figure class="md:col-span-2">
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group h-full" data-lightbox data-src="./public/Kie%CC%82%CC%89m%20tra%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ba%CC%81n%20tha%CC%80nh%20pha%CC%82%CC%89m%20ngo%CC%80i%20%C4%91a%CC%A3n%20ta%CC%A3i%20Z129.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_1.jpg" data-caption="Kiểm tra chất lượng bán thành phẩm ngòi đạn tại Z129. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Kie%CC%82%CC%89m%20tra%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ba%CC%81n%20tha%CC%80nh%20pha%CC%82%CC%89m%20ngo%CC%80i%20%C4%91a%CC%A3n%20ta%CC%A3i%20Z129.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_1.jpg" width="1500" height="1000" alt="Kiểm tra chất lượng bán thành phẩm ngòi đạn tại Z129" loading="lazy" decoding="async" class="w-full h-full min-h-[240px] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <div class="grid grid-cols-2 md:grid-cols-1 gap-4">
+            <figure>
+              <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/Kie%CC%82%CC%89m%20tra%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ba%CC%81n%20tha%CC%80nh%20pha%CC%82%CC%89m%20ngo%CC%80i%20%C4%91a%CC%A3n%20ta%CC%A3i%20Z129.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_4.jpg" data-caption="Kiểm tra thông số kỹ thuật bán thành phẩm ngòi đạn tại Z129. Ảnh: HOÀNG TRIỀU">
+                <img src="./public/Kie%CC%82%CC%89m%20tra%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ba%CC%81n%20tha%CC%80nh%20pha%CC%82%CC%89m%20ngo%CC%80i%20%C4%91a%CC%A3n%20ta%CC%A3i%20Z129.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_4.jpg" width="1500" height="1001" alt="Kiểm tra bán thành phẩm ngòi đạn Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+            </figure>
+            <figure>
+              <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/Kie%CC%82%CC%89m%20tra%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ba%CC%81n%20tha%CC%80nh%20pha%CC%82%CC%89m%20ngo%CC%80i%20%C4%91a%CC%A3n%20ta%CC%A3i%20Z129.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_6.jpg" data-caption="Đo kiểm độ chính xác chi tiết ngòi đạn tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+                <img src="./public/Kie%CC%82%CC%89m%20tra%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ba%CC%81n%20tha%CC%80nh%20pha%CC%82%CC%89m%20ngo%CC%80i%20%C4%91a%CC%A3n%20ta%CC%A3i%20Z129.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_6.jpg" width="1500" height="1000" alt="Đo kiểm chi tiết ngòi đạn Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+            </figure>
+          </div>
+        </div>
+        <p class="mt-2.5 text-sm text-[#1B241E]/75">
+          Kiểm tra chất lượng bán thành phẩm ngòi đạn tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU
+        </p>
+      </div>
+
+      <!-- Đoạn 7 -->
+      <div class="article-col px-5 sm:px-8 prose-body">
+        <p>
+          Hiện nay, Nhà máy Z129 là nhà máy duy nhất thực hiện nhiệm vụ sản xuất, sửa chữa các loại ngòi nổ để đồng bộ với lựu đạn, mìn, đạn dược trang bị trong quân đội. Gần 100 loại ngòi đã và đang được nghiên cứu, sản xuất tại đây, phục vụ các lực lượng lục quân, không quân, hải quân. Trong 5 năm gần đây, nhà máy đã phối hợp với các đơn vị trong và ngoài Bộ Quốc phòng nghiên cứu, phát triển nhiều dòng ngòi cơ điện tử, ngòi cho tên lửa, các loại ngòi tích hợp trên các thiết bị không người lái. Đây là những loại ngòi hiện đại, đòi hỏi độ chính xác và tính ổn định cao. Theo Trung tá Cao Văn Dương, các quốc gia thường bảo mật chặt chẽ công nghệ nền, công nghệ lõi trong lĩnh vực quốc phòng. Trong khi đó, sự thay đổi nhanh chóng của các hình thái chiến tranh hiện đại đặt ra yêu cầu ngày càng cao đối với việc nghiên cứu, phát triển vũ khí thế hệ mới. Đây cũng là thách thức lớn đối với thế hệ kỹ sư ngành quân giới hôm nay.
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 6: Cụm 3 ảnh ngang gần 100 loại ngòi phục vụ 3 quân chủng -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 my-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/Kie%CC%82%CC%89m%20tra,%20%C4%91a%CC%81nh%20gia%CC%81%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ngo%CC%80i%20%C4%91a%CC%A3n.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_4.jpg" data-caption="Kiểm tra, đánh giá chất lượng ngòi đạn phục vụ các quân chủng. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Kie%CC%82%CC%89m%20tra,%20%C4%91a%CC%81nh%20gia%CC%81%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ngo%CC%80i%20%C4%91a%CC%A3n.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_4.jpg" width="1500" height="1000" alt="Kiểm tra đánh giá chất lượng ngòi đạn Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/Kie%CC%82%CC%89m%20tra,%20%C4%91a%CC%81nh%20gia%CC%81%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ngo%CC%80i%20%C4%91a%CC%A3n.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_6.jpg" data-caption="Kiểm tra, đánh giá chất lượng ngòi đạn tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Kie%CC%82%CC%89m%20tra,%20%C4%91a%CC%81nh%20gia%CC%81%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ngo%CC%80i%20%C4%91a%CC%A3n.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_6.jpg" width="1500" height="1000" alt="Kiểm tra đánh giá chất lượng ngòi đạn Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/Kie%CC%82%CC%89m%20tra,%20%C4%91a%CC%81nh%20gia%CC%81%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ngo%CC%80i%20%C4%91a%CC%A3n.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_7.jpg" data-caption="Đánh giá chất lượng ngòi đạn cơ điện tử, ngòi tích hợp tại Z129. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Kie%CC%82%CC%89m%20tra,%20%C4%91a%CC%81nh%20gia%CC%81%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20ngo%CC%80i%20%C4%91a%CC%A3n.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_7.jpg" width="1500" height="1000" alt="Đánh giá chất lượng ngòi đạn Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+        </div>
+        <p class="mt-2.5 text-sm text-[#1B241E]/75">
+          Gần 100 loại ngòi phục vụ lực lượng lục quân, không quân, hải quân được kiểm định nghiêm ngặt tại Z129. Ảnh: HOÀNG TRIỀU
+        </p>
+      </div>
+
+      <!-- Đoạn 8 (Đặt trước Vị trí 7 để giới thiệu bối cảnh dây chuyền châu Âu 2025) -->
+      <div class="article-col px-5 sm:px-8 prose-body my-10">
+        <p>
+          Tiếp sức cho đội ngũ cán bộ, kỹ sư trẻ giàu nhiệt huyết là dây chuyền sản xuất hiện đại với trang thiết bị công nghệ tiên tiến của châu Âu, vừa được nghiệm thu năm 2025. Ngòi đạn có nhiều cụm chi tiết đòi hỏi độ chính xác rất cao, gia công phức tạp. Việc đầu tư dây chuyền hiện đại, tự động hóa các công đoạn trên dây chuyền đã góp phần nâng cao năng suất lao động và chất lượng sản phẩm. Có những sản phẩm phức tạp từng phải gia công trên 15-20 chặng công nghệ thì nay rút gọn chỉ còn 1 chặng công nghệ. “Đến nay, Nhà máy đã làm chủ công nghệ và sản xuất các loại ngòi, đạn hoàn chỉnh để cấp cho các đơn vị trong Bộ Quốc phòng. Việc làm chủ công nghệ chế tạo ngòi đạn là yếu tố quan trọng, then chốt quyết định đến khả năng tự chủ hoàn toàn việc sản xuất đạn dược trong nước, bảo đảm tính độc lập và tự chủ chiến lược, tiết kiệm ngân sách và làm chủ được các công nghệ nền, công nghệ lõi. Nhờ đó, chúng ta có thể tối ưu hóa và cải tiến tính năng, phát triển các dòng ngòi đạn tương lai”, Đại tá Nguyễn Phi Trường, Bí thư Đảng ủy, Phó Giám đốc Nhà máy Z129 khẳng định.
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 7: ★ NỀN NHẤN ĐẶC BIỆT 2 – “Dây chuyền châu Âu 2025” (6 ảnh) -->
+      <section id="eu-line-section" class="relative my-14 py-14 sm:py-20 bg-[#1F3A2E] text-[#F4F5EE] border-y border-[#C85A28] overflow-hidden">
+        <!-- Topographic Contour SVG -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.06]" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#F4F5EE" stroke-width="1.2">
+            <path d="M-40 120 C 260 40, 520 220, 820 120 C 1020 50, 1140 140, 1260 90"></path>
+            <path d="M-40 320 C 260 240, 520 420, 820 320 C 1020 250, 1140 340, 1260 290"></path>
+            <path d="M-40 520 C 260 440, 520 620, 820 520 C 1020 450, 1140 540, 1260 490"></path>
+          </g>
+        </svg>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+          <!-- Lưới 6 ảnh (3x2) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 shutter-grid">
+            <figure>
+              <div class="shutter-reveal overflow-hidden rounded-xl border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Da%CC%82y%20chuye%CC%82%CC%80n%20co%CC%82ng%20nghe%CC%A3%CC%82%20hie%CC%A3%CC%82n%20%C4%91a%CC%A3i%20o%CC%9B%CC%89%20Nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" data-caption="Dây chuyền công nghệ hiện đại ở Nhà máy Z129 vừa được nghiệm thu năm 2025. Ảnh: HOÀNG TRIỀU">
+                <img src="./public/Da%CC%82y%20chuye%CC%82%CC%80n%20co%CC%82ng%20nghe%CC%A3%CC%82%20hie%CC%A3%CC%82n%20%C4%91a%CC%A3i%20o%CC%9B%CC%89%20Nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" width="1500" height="1000" alt="Dây chuyền công nghệ hiện đại ở Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <figcaption class="mt-2 text-xs text-[#F4F5EE]/75">Dây chuyền công nghệ hiện đại tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU</figcaption>
+            </figure>
+
+            <figure>
+              <div class="shutter-reveal overflow-hidden rounded-xl border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Da%CC%82y%20chuye%CC%82%CC%80n%20co%CC%82ng%20nghe%CC%A3%CC%82%20hie%CC%A3%CC%82n%20%C4%91a%CC%A3i%20o%CC%9B%CC%89%20Nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U11.jpg" data-caption="Trang thiết bị tự động hóa tiên tiến của châu Âu tại Z129. Ảnh: HOÀNG TRIỀU">
+                <img src="./public/Da%CC%82y%20chuye%CC%82%CC%80n%20co%CC%82ng%20nghe%CC%A3%CC%82%20hie%CC%A3%CC%82n%20%C4%91a%CC%A3i%20o%CC%9B%CC%89%20Nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U11.jpg" width="1500" height="844" alt="Trang thiết bị hiện đại ở Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <figcaption class="mt-2 text-xs text-[#F4F5EE]/75">Trang thiết bị tự động hóa tiên tiến châu Âu. Ảnh: HOÀNG TRIỀU</figcaption>
+            </figure>
+
+            <figure>
+              <div class="shutter-reveal overflow-hidden rounded-xl border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Co%CC%82ng%20nha%CC%82n%20Nha%CC%80%20ma%CC%81y%20Z129%20(To%CC%82%CC%89ng%20cu%CC%A3c%20Co%CC%82ng%20nghie%CC%A3%CC%82p%20Quo%CC%82%CC%81c%20pho%CC%80ng)%20va%CC%A3%CC%82n%20ha%CC%80nh%20da%CC%82y%20chuye%CC%82%CC%80n%20sa%CC%89n%20xua%CC%82%CC%81t%20ngo%CC%80i%20%C4%91a%CC%A3n%20hie%CC%A3%CC%82n%20%C4%91a%CC%A3i.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_6.jpg" data-caption="Công nhân Nhà máy Z129 vận hành dây chuyền công nghệ cao. Ảnh: HOÀNG TRIỀU">
+                <img src="./public/Co%CC%82ng%20nha%CC%82n%20Nha%CC%80%20ma%CC%81y%20Z129%20(To%CC%82%CC%89ng%20cu%CC%A3c%20Co%CC%82ng%20nghie%CC%A3%CC%82p%20Quo%CC%82%CC%81c%20pho%CC%80ng)%20va%CC%A3%CC%82n%20ha%CC%80nh%20da%CC%82y%20chuye%CC%82%CC%80n%20sa%CC%89n%20xua%CC%82%CC%81t%20ngo%CC%80i%20%C4%91a%CC%A3n%20hie%CC%A3%CC%82n%20%C4%91a%CC%A3i.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_6.jpg" width="1500" height="1000" alt="Công nhân Nhà máy Z129 vận hành dây chuyền" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <figcaption class="mt-2 text-xs text-[#F4F5EE]/75">Công nhân Z129 vận hành dây chuyền tự động. Ảnh: HOÀNG TRIỀU</figcaption>
+            </figure>
+
+            <figure>
+              <div class="shutter-reveal overflow-hidden rounded-xl border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/U%CC%9B%CC%81ng%20du%CC%A3ng%20co%CC%82ng%20nghe%CC%A3%CC%82%20cao%20va%CC%80o%20sa%CC%89n%20xua%CC%82%CC%81t%20ngo%CC%80i%20%C4%91a%CC%A3n%20ta%CC%A3i%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_2.jpg" data-caption="Ứng dụng công nghệ cao vào sản xuất ngòi đạn tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+                <img src="./public/U%CC%9B%CC%81ng%20du%CC%A3ng%20co%CC%82ng%20nghe%CC%A3%CC%82%20cao%20va%CC%80o%20sa%CC%89n%20xua%CC%82%CC%81t%20ngo%CC%80i%20%C4%91a%CC%A3n%20ta%CC%A3i%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_2.jpg" width="1500" height="1001" alt="Ứng dụng công nghệ cao sản xuất ngòi đạn Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <figcaption class="mt-2 text-xs text-[#F4F5EE]/75">Ứng dụng công nghệ cao vào sản xuất ngòi đạn. Ảnh: HOÀNG TRIỀU</figcaption>
+            </figure>
+
+            <figure>
+              <div class="shutter-reveal overflow-hidden rounded-xl border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/U%CC%9B%CC%81ng%20du%CC%A3ng%20co%CC%82ng%20nghe%CC%A3%CC%82%20cao%20va%CC%80o%20sa%CC%89n%20xua%CC%82%CC%81t%20ngo%CC%80i%20%C4%91a%CC%A3n%20ta%CC%A3i%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_6%20(1).jpg" data-caption="Kiểm soát tự động trên dây chuyền sản xuất ngòi đạn tại Z129. Ảnh: HOÀNG TRIỀU">
+                <img src="./public/U%CC%9B%CC%81ng%20du%CC%A3ng%20co%CC%82ng%20nghe%CC%A3%CC%82%20cao%20va%CC%80o%20sa%CC%89n%20xua%CC%82%CC%81t%20ngo%CC%80i%20%C4%91a%CC%A3n%20ta%CC%A3i%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_6%20(1).jpg" width="1500" height="1000" alt="Ứng dụng công nghệ cao sản xuất ngòi đạn tại Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <figcaption class="mt-2 text-xs text-[#F4F5EE]/75">Tự động hóa nâng cao năng suất và chất lượng. Ảnh: HOÀNG TRIỀU</figcaption>
+            </figure>
+
+            <figure>
+              <div class="shutter-reveal overflow-hidden rounded-xl border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/4T7A1092.jpg" data-caption="Các chi tiết cơ khí chính xác của ngòi đạn sau gia công tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+                <img src="./public/4T7A1092.jpg" width="1500" height="1000" alt="Các chi tiết cơ khí chính xác của ngòi đạn sau gia công tại Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <figcaption class="mt-2 text-xs text-[#F4F5EE]/75">Các chi tiết cơ khí chính xác của ngòi đạn sau gia công tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- VỊ TRÍ 8 (Dải 1: 3 ảnh xưởng cơ khí chính xác) -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 my-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 shutter-grid">
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/Co%CC%82ng%20nha%CC%82n%20la%CC%80m%20vie%CC%A3%CC%82c%20ta%CC%A3i%20pha%CC%82n%20xu%CC%9Bo%CC%9B%CC%89ng%20gia%20co%CC%82ng%20co%CC%9B%20khi%CC%81%20chi%CC%81nh%20xa%CC%81c%20nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" data-caption="Công nhân làm việc tại phân xưởng gia công cơ khí chính xác Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Co%CC%82ng%20nha%CC%82n%20la%CC%80m%20vie%CC%A3%CC%82c%20ta%CC%A3i%20pha%CC%82n%20xu%CC%9Bo%CC%9B%CC%89ng%20gia%20co%CC%82ng%20co%CC%9B%20khi%CC%81%20chi%CC%81nh%20xa%CC%81c%20nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" width="1500" height="1000" alt="Công nhân phân xưởng gia công cơ khí chính xác Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/Co%CC%82ng%20nha%CC%82n%20la%CC%80m%20vie%CC%A3%CC%82c%20ta%CC%A3i%20pha%CC%82n%20xu%CC%9Bo%CC%9B%CC%89ng%20gia%20co%CC%82ng%20co%CC%9B%20khi%CC%81%20chi%CC%81nh%20xa%CC%81c%20nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_3.jpg" data-caption="Gia công các chi tiết cơ khí chính xác cho ngòi đạn tại Z129. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Co%CC%82ng%20nha%CC%82n%20la%CC%80m%20vie%CC%A3%CC%82c%20ta%CC%A3i%20pha%CC%82n%20xu%CC%9Bo%CC%9B%CC%89ng%20gia%20co%CC%82ng%20co%CC%9B%20khi%CC%81%20chi%CC%81nh%20xa%CC%81c%20nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_3.jpg" width="1500" height="1000" alt="Phân xưởng gia công cơ khí chính xác Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/Co%CC%82ng%20nha%CC%82n%20la%CC%80m%20vie%CC%A3%CC%82c%20ta%CC%A3i%20pha%CC%82n%20xu%CC%9Bo%CC%9B%CC%89ng%20gia%20co%CC%82ng%20co%CC%9B%20khi%CC%81%20chi%CC%81nh%20xa%CC%81c%20nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_11.jpg" data-caption="Công nhân Nhà máy Z129 miệt mài bên máy gia công chính xác. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Co%CC%82ng%20nha%CC%82n%20la%CC%80m%20vie%CC%A3%CC%82c%20ta%CC%A3i%20pha%CC%82n%20xu%CC%9Bo%CC%9B%CC%89ng%20gia%20co%CC%82ng%20co%CC%9B%20khi%CC%81%20chi%CC%81nh%20xa%CC%81c%20nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_11.jpg" width="1500" height="1001" alt="Công nhân gia công cơ khí chính xác Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+        </div>
+        <p class="mt-2.5 text-sm text-[#1B241E]/75">
+          Công nhân làm việc tại phân xưởng gia công cơ khí chính xác Nhà máy Z129. Ảnh: HOÀNG TRIỀU
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 8 (Dải 2: 3 ảnh kiểm tra dây chuyền & hoạt động sản xuất Z129) -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 my-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81n%20bo%CC%A3%CC%82%20Nha%CC%80%20ma%CC%81y%20Z129%20kie%CC%82%CC%89m%20tra%20sa%CC%89n%20pha%CC%82%CC%89m%20tre%CC%82n%20da%CC%82y%20chuye%CC%82%CC%80n%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" data-caption="Cán bộ Nhà máy Z129 kiểm tra sản phẩm trên dây chuyền sản xuất. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Ca%CC%81n%20bo%CC%A3%CC%82%20Nha%CC%80%20ma%CC%81y%20Z129%20kie%CC%82%CC%89m%20tra%20sa%CC%89n%20pha%CC%82%CC%89m%20tre%CC%82n%20da%CC%82y%20chuye%CC%82%CC%80n%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" width="1500" height="1000" alt="Cán bộ Nhà máy Z129 kiểm tra sản phẩm trên dây chuyền" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/Hoa%CC%A3t%20%C4%91o%CC%A3%CC%82ng%20sa%CC%89n%20xua%CC%82%CC%81t%20cu%CC%89a%20Nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_3.jpg" data-caption="Hoạt động sản xuất tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Hoa%CC%A3t%20%C4%91o%CC%A3%CC%82ng%20sa%CC%89n%20xua%CC%82%CC%81t%20cu%CC%89a%20Nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_3.jpg" width="1500" height="1000" alt="Hoạt động sản xuất của Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/Hoa%CC%A3t%20%C4%91o%CC%A3%CC%82ng%20sa%CC%89n%20xua%CC%82%CC%81t%20cu%CC%89a%20Nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_6.jpg" data-caption="Nhịp độ sản xuất tại các phân xưởng Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Hoa%CC%A3t%20%C4%91o%CC%A3%CC%82ng%20sa%CC%89n%20xua%CC%82%CC%81t%20cu%CC%89a%20Nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_6.jpg" width="1500" height="1000" alt="Hoạt động sản xuất của Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+        </div>
+        <p class="mt-2.5 text-sm text-[#1B241E]/75">
+          Cán bộ, công nhân Nhà máy Z129 kiểm tra sản phẩm và vận hành sản xuất trên dây chuyền. Ảnh: HOÀNG TRIỀU
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 9: Khối trích dẫn nổi bật (Pull-quote Box) – Đại tá Nguyễn Phi Trường (1 ảnh) -->
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 my-12">
+        <blockquote class="bg-[#E1E9DF] border-l-4 border-[#C85A28] rounded-r-2xl p-6 sm:p-8 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-4">
+            <div class="overflow-hidden rounded-xl shadow-md cursor-pointer group" data-lightbox data-src="./public/%C4%90a%CC%A3i%20ta%CC%81%20Nguye%CC%82%CC%83n%20Phi%20Tru%CC%9Bo%CC%9B%CC%80ng,%20Bi%CC%81%20thu%CC%9B%20%C4%90a%CC%89ng%20u%CC%89y,%20Pho%CC%81%20Gia%CC%81m%20%C4%91o%CC%82%CC%81c%20Nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_2.jpg" data-caption="Đại tá Nguyễn Phi Trường, Bí thư Đảng ủy, Phó Giám đốc Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/%C4%90a%CC%A3i%20ta%CC%81%20Nguye%CC%82%CC%83n%20Phi%20Tru%CC%9Bo%CC%9B%CC%80ng,%20Bi%CC%81%20thu%CC%9B%20%C4%90a%CC%89ng%20u%CC%89y,%20Pho%CC%81%20Gia%CC%81m%20%C4%91o%CC%82%CC%81c%20Nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_2.jpg" width="1500" height="1000" alt="Đại tá Nguyễn Phi Trường, Bí thư Đảng ủy, Phó Giám đốc Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[3/4] object-cover object-top group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </div>
+          <div class="md:col-span-8">
+            <svg class="w-8 h-8 text-[#C85A28] mb-3 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg>
+            <p class="font-serif italic text-lg sm:text-xl leading-relaxed text-[#1B241E] text-justify">
+              “Việc làm chủ công nghệ chế tạo ngòi đạn là yếu tố quan trọng, then chốt quyết định đến khả năng tự chủ hoàn toàn việc sản xuất đạn dược trong nước, bảo đảm tính độc lập và tự chủ chiến lược, tiết kiệm ngân sách và làm chủ được các công nghệ nền, công nghệ lõi.”
+            </p>
+            <footer class="mt-4 pt-3 border-t border-[#1B241E]/15">
+              <p class="font-sans font-bold text-sm sm:text-base text-[#1F3A2E]">Đại tá Nguyễn Phi Trường</p>
+              <p class="font-sans text-xs sm:text-sm text-[#1B241E]/75">Bí thư Đảng ủy, Phó Giám đốc Nhà máy Z129</p>
+            </footer>
+          </div>
+        </blockquote>
+      </div>
+
+      <!-- Đoạn 9 & 10 -->
+      <div class="article-col px-5 sm:px-8 prose-body">
+        <p>
+          Sau nhiều năm công tác, Trung tá Cao Văn Dương đã xem Z129 là nhà. Được đơn vị tạo điều kiện đón vợ con về an cư, lập nghiệp, anh có thêm điểm tựa để toàn tâm với công việc nghiên cứu, sản xuất. Con gái anh rất tò mò về công việc của bố. Anh giải thích thật đơn giản rằng bố đang cùng các chú, các bác nghiên cứu, tạo ra những sản phẩm để bảo vệ đất nước. “Bé rất tự hào về điều này và thường kể với bạn bè ở lớp”, Trung tá Cao Văn Dương tâm sự.
+        </p>
+
+        <p>
+          Ở Z129, có không ít gia đình 3 thế hệ cùng làm việc, cống hiến cho nhà máy. Nhiều người lính quê ở xa cũng chọn nơi đây làm chốn an cư. Theo tháng năm, giữa thung lũng xanh ấy, một “làng quân giới” bình yên đã hình thành với những gia đình cùng chung niềm tự hào về nghề nghiệp. Sự gắn bó ấy cũng là vốn quý ở một làng quân giới khác, nơi được biết đến với tên gọi “thung lũng đạn”.
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 10: Ảnh tràn lề chuyển lắng (1 ảnh) -->
+      <figure class="max-w-6xl mx-auto px-4 sm:px-6 my-12">
+        <div class="shutter-reveal overflow-hidden rounded-xl shadow-lg cursor-pointer group relative" data-lightbox data-src="./public/Mo%CC%A3%CC%82t%20go%CC%81c%20la%CC%80ng%20qua%CC%82n%20gio%CC%9B%CC%81i%20nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_7.jpg" data-caption="Một góc làng quân giới bình yên tại Nhà máy Z129 với khu bệnh xá và hạ tầng chăm lo đời sống cán bộ, công nhân. Ảnh: HOÀNG TRIỀU">
+          <img src="./public/Mo%CC%A3%CC%82t%20go%CC%81c%20la%CC%80ng%20qua%CC%82n%20gio%CC%9B%CC%81i%20nha%CC%80%20ma%CC%81y%20Z129.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_7.jpg" width="1500" height="844" alt="Một góc làng quân giới bình yên tại Nhà máy Z129" loading="lazy" decoding="async" class="hero-vh-cap w-full h-auto max-h-[75vh] object-cover group-hover:scale-[1.02] transition-transform duration-500">
+        </div>
+        <figcaption class="mt-3 text-sm text-[#1B241E]/75 font-medium flex items-center gap-2">
+          <span class="w-4 h-[1px] bg-[#C85A28]"></span>
+          Một góc làng quân giới bình yên giữa thung lũng xanh Z129. Ảnh: HOÀNG TRIỀU
+        </figcaption>
+      </figure>
+
+      <!-- VỊ TRÍ 11: BOX 1: Phát triển nhiều dòng ngòi đạn thế hệ mới (6 ảnh) -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 my-12">
+        <aside class="relative rounded-2xl bg-[#1F3A2E] text-[#F4F5EE] p-6 sm:p-10 shadow-xl overflow-hidden border border-[#C85A28]/40">
+          <!-- Topographic Contour SVG -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.06]" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="none" stroke="#F4F5EE" stroke-width="1.2">
+              <path d="M-40 120 C 200 60, 440 200, 700 120 C 860 70, 960 150, 1060 100"></path>
+              <path d="M-40 300 C 200 240, 440 380, 700 300 C 860 250, 960 330, 1060 280"></path>
+              <path d="M-40 480 C 200 420, 440 560, 700 480 C 860 430, 960 510, 1060 460"></path>
+            </g>
+          </svg>
+
+          <div class="relative z-10">
+            <h3 class="font-serif font-bold text-xl sm:text-2xl text-[#F4F5EE] mb-4">
+              Phát triển nhiều dòng ngòi đạn thế hệ mới
+            </h3>
+            <div class="box-justify text-[#F4F5EE]/90 mb-8 max-w-4xl">
+              <p>
+                Nhà máy Z129 hiện đã tự nghiên cứu, chế tạo nhiều loại ngòi đạn đưa vào trang bị; một số sản phẩm mới đang trong giai đoạn thử nghiệm, nghiệm thu, trong đó có các sản phẩm được tích hợp trên UAV (phương tiện bay không người lái), USV (phương tiện hoạt động trên mặt nước không người lái), UUV (phương tiện hoạt động dưới nước không người lái)… Tại Triển lãm Quốc phòng quốc tế Việt Nam 2026, nhà máy giới thiệu nhiều sản phẩm ngòi, trong đó có các loại ngòi mới như ngòi đạn nhiệt áp, ngòi đạn cháy, ngòi đạn khói, ngòi cho các loại UAV, ngòi cho tên lửa, ngòi cận đích.
+              </p>
+            </div>
+
+            <!-- Lưới 6 ảnh (3x2): 3 ảnh còn lại nhóm Các loại ngòi tiêu biểu + 3 ảnh Sản phẩm quốc phòng Z129 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 shutter-grid">
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_7.jpg" data-caption="Các loại ngòi tiêu biểu do Nhà máy Z129 nghiên cứu, sản xuất — Nhà máy Z129 (Ảnh: HOÀNG TRIỀU)">
+                  <img src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_7.jpg" width="1500" height="1001" alt="Các loại ngòi tiêu biểu Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_15.jpg" data-caption="Ngòi NA1-ĐH — một trong các dòng ngòi tiêu biểu của Nhà máy Z129 (Ảnh: HOÀNG TRIỀU)">
+                  <img src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_15.jpg" width="1500" height="1484" alt="Ngòi NA1-ĐH Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_8.jpg" data-caption="Hệ thống các dòng ngòi cận đích CĐ-1, NAĐ-8, CN-1, VT-29, MVZ-57 của Nhà máy Z129 (Ảnh: HOÀNG TRIỀU)">
+                  <img src="./public/Ca%CC%81c%20loa%CC%A3i%20ngo%CC%80i%20tie%CC%82u%20bie%CC%82%CC%89u%20do%20nha%CC%80%20ma%CC%81y%20Z125%20nghie%CC%82n%20cu%CC%9B%CC%81u%20va%CC%80%20sa%CC%89n%20xua%CC%82%CC%81t.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_8.jpg" width="1500" height="1131" alt="Các loại ngòi tiêu biểu Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20quo%CC%82%CC%81c%20pho%CC%80ng%20ta%CC%A3i%20Nha%CC%80%20ma%CC%81y%20Z129,%20To%CC%82%CC%89ng%20cu%CC%A3c%20Co%CC%82ng%20nghie%CC%A3%CC%82p%20Quo%CC%82%CC%81c%20pho%CC%80ng.%20A%CC%89nh_%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_6.jpg" data-caption="Các sản phẩm quốc phòng tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20quo%CC%82%CC%81c%20pho%CC%80ng%20ta%CC%A3i%20Nha%CC%80%20ma%CC%81y%20Z129,%20To%CC%82%CC%89ng%20cu%CC%A3c%20Co%CC%82ng%20nghie%CC%A3%CC%82p%20Quo%CC%82%CC%81c%20pho%CC%80ng.%20A%CC%89nh_%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_6.jpg" width="1500" height="1001" alt="Các sản phẩm quốc phòng tại Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <figcaption class="mt-1.5 text-xs text-[#F4F5EE]/75">Sản phẩm quốc phòng tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU</figcaption>
+              </figure>
+
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20quo%CC%82%CC%81c%20pho%CC%80ng%20ta%CC%A3i%20Nha%CC%80%20ma%CC%81y%20Z129,%20To%CC%82%CC%89ng%20cu%CC%A3c%20Co%CC%82ng%20nghie%CC%A3%CC%82p%20Quo%CC%82%CC%81c%20pho%CC%80ng.%20A%CC%89nh_%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_7.jpg" data-caption="Sản phẩm ngòi và đạn dược thế hệ mới tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20quo%CC%82%CC%81c%20pho%CC%80ng%20ta%CC%A3i%20Nha%CC%80%20ma%CC%81y%20Z129,%20To%CC%82%CC%89ng%20cu%CC%A3c%20Co%CC%82ng%20nghie%CC%A3%CC%82p%20Quo%CC%82%CC%81c%20pho%CC%80ng.%20A%CC%89nh_%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_7.jpg" width="1500" height="1001" alt="Sản phẩm quốc phòng tại Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <figcaption class="mt-1.5 text-xs text-[#F4F5EE]/75">Sản phẩm quốc phòng tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU</figcaption>
+              </figure>
+
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20quo%CC%82%CC%81c%20pho%CC%80ng%20ta%CC%A3i%20Nha%CC%80%20ma%CC%81y%20Z129,%20To%CC%82%CC%89ng%20cu%CC%A3c%20Co%CC%82ng%20nghie%CC%A3%CC%82p%20Quo%CC%82%CC%81c%20pho%CC%80ng.%20A%CC%89nh_%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_8.jpg" data-caption="Các dòng sản phẩm trưng bày của Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20quo%CC%82%CC%81c%20pho%CC%80ng%20ta%CC%A3i%20Nha%CC%80%20ma%CC%81y%20Z129,%20To%CC%82%CC%89ng%20cu%CC%A3c%20Co%CC%82ng%20nghie%CC%A3%CC%82p%20Quo%CC%82%CC%81c%20pho%CC%80ng.%20A%CC%89nh_%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_8.jpg" width="1500" height="1001" alt="Sản phẩm quốc phòng tại Nhà máy Z129" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <figcaption class="mt-1.5 text-xs text-[#F4F5EE]/75">Sản phẩm quốc phòng tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU</figcaption>
+              </figure>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         MỤC 2: Ở “thung lũng đạn” (nền #F5F1E8)
+    ======================================================== -->
+    <section id="muc-2-z113" class="pt-10 pb-20">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 pt-6 pb-10">
+        <div class="relative overflow-hidden rounded-2xl bg-[#1F3A2E] text-[#F4F5EE] px-6 py-8 sm:px-10 sm:py-10 shadow-xl border-l-4 border-[#C85A28]">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.07]" viewBox="0 0 900 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="none" stroke="#F4F5EE" stroke-width="1.2">
+              <path d="M-40 60 C 180 10, 380 120, 620 50 C 760 10, 840 80, 940 40"></path>
+              <path d="M-40 140 C 180 90, 380 200, 620 130 C 760 90, 840 160, 940 120"></path>
+              <path d="M-40 210 C 180 160, 380 250, 620 190 C 760 150, 840 220, 940 180"></path>
+            </g>
+          </svg>
+          <div class="relative z-10">
+            <h2 class="font-serif font-black text-3xl sm:text-5xl text-[#F4F5EE] leading-[1.18] tracking-tight">
+              Ở “thung lũng đạn”
+            </h2>
+            <div class="w-16 h-1 bg-[#C85A28] mt-5 rounded-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VỊ TRÍ 12: Ảnh tràn lề mở mục (1 ảnh) -->
+      <figure class="max-w-6xl mx-auto px-4 sm:px-6 mb-12">
+        <div class="shutter-reveal overflow-hidden rounded-xl shadow-lg cursor-pointer group relative" data-lightbox data-src="./public/Nha%CC%80%20ma%CC%81y%20Z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u.jpg" data-caption="Toàn cảnh Nhà máy Z113 — nơi được biết đến với tên gọi “thung lũng đạn”. Ảnh: HOÀNG TRIỀU">
+          <img src="./public/Nha%CC%80%20ma%CC%81y%20Z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u.jpg" width="1500" height="1001" alt="Toàn cảnh Nhà máy Z113" loading="lazy" decoding="async" class="hero-vh-cap w-full h-auto max-h-[75vh] object-cover group-hover:scale-[1.02] transition-transform duration-500">
+        </div>
+        <figcaption class="mt-3 text-sm text-[#1B241E]/75 font-medium flex items-center gap-2">
+          <span class="w-4 h-[1px] bg-[#C85A28]"></span>
+          Nhà máy Z113 — một trong những đơn vị công nghiệp quốc phòng thế hệ đầu tiên của Việt Nam. Ảnh: HOÀNG TRIỀU
+        </figcaption>
+      </figure>
+
+      <!-- Đoạn 1 của Mục 2 -->
+      <div class="article-col px-5 sm:px-8 prose-body">
+        <p class="drop-cap">
+          Tại Nhà máy Z113, có những gia đình tới 4 thế hệ làm việc trong các phân xưởng quân giới. Là một trong những đơn vị công nghiệp quốc phòng thế hệ đầu tiên của Việt Nam, Z113 từng có nhiều đóng góp trong các cuộc kháng chiến và thực hiện nhiệm vụ quốc tế. Hơn 6 thập niên qua, các thế hệ cán bộ, kỹ sư, công nhân nơi đây vẫn miệt mài nghiên cứu, sản xuất. Danh mục sản phẩm của nhà máy ngày càng mở rộng, với đạn bộ binh, đạn pháo, các sản phẩm cơ khí, hóa nổ và cả thiết bị bay không người lái.
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 13: Cụm 2 ảnh song song (Diptych – 2 ảnh) -->
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 my-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/Nha%CC%80%20ma%CC%81y%20Z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_1.jpg" data-caption="Không gian truyền thống hơn 6 thập niên tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Nha%CC%80%20ma%CC%81y%20Z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_1.jpg" width="1500" height="1000" alt="Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/Nha%CC%80%20ma%CC%81y%20Z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_2.jpg" data-caption="Nhà máy Z113 với những thế hệ cán bộ, công nhân quân giới gắn bó. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Nha%CC%80%20ma%CC%81y%20Z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_2.jpg" width="1500" height="1000" alt="Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+        </div>
+        <p class="mt-2.5 text-sm text-[#1B241E]/75">
+          Hơn 6 thập niên truyền thống nghiên cứu, sản xuất của các thế hệ cán bộ, kỹ sư, công nhân Nhà máy Z113. Ảnh: HOÀNG TRIỀU
+        </p>
+      </div>
+
+      <!-- Đoạn 2 của Mục 2 -->
+      <div class="article-col px-5 sm:px-8 prose-body">
+        <p>
+          Nếu Z129 gây ấn tượng với những chiếc ngòi đạn nhỏ gọn thì Z113 lại mang đến một ấn tượng khác về quy mô và nhịp độ sản xuất đạn dược. Tại nơi được nhiều người gọi là “thung lũng đạn” này, mỗi viên đạn rời dây chuyền đều kết tinh kinh nghiệm, tri thức và năng lực làm chủ công nghệ của nhiều thế hệ kỹ sư, công nhân quân giới. Trung tá quân nhân chuyên nghiệp, thạc sĩ Hứa Minh Thành, Trợ lý Phòng Kỹ thuật công nghệ Nhà máy Z113, say sưa kể về những sản phẩm mà anh và các đồng đội đã dành nhiều năm nghiên cứu, góp phần tăng cường sức mạnh hỏa lực cho quân đội. Trong câu chuyện của anh, mỗi sản phẩm lại có những cái khó riêng, đòi hỏi đội ngũ kỹ thuật phải kiên trì tìm tòi, thử nghiệm.
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 14: Dải 4 ảnh ngang (Filmstrip – 4 ảnh) quy trình sản xuất đạn -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 my-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-lg shadow cursor-pointer group" data-lightbox data-src="./public/Quy%20tri%CC%80nh%20sa%CC%89n%20xua%CC%82%CC%81t%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_30.jpg" data-caption="Quy trình sản xuất đạn tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Quy%20tri%CC%80nh%20sa%CC%89n%20xua%CC%82%CC%81t%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_30.jpg" width="1500" height="1000" alt="Quy trình sản xuất đạn tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-lg shadow cursor-pointer group" data-lightbox data-src="./public/Quy%20tri%CC%80nh%20sa%CC%89n%20xua%CC%82%CC%81t%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_33.jpg" data-caption="Dây chuyền chế tạo đầu đạn qua nhiều chặng công nghệ tại Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Quy%20tri%CC%80nh%20sa%CC%89n%20xua%CC%82%CC%81t%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_33.jpg" width="1500" height="1000" alt="Quy trình sản xuất đạn tại Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-lg shadow cursor-pointer group" data-lightbox data-src="./public/Quy%20tri%CC%80nh%20sa%CC%89n%20xua%CC%82%CC%81t%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_37.jpg" data-caption="Nhịp độ sản xuất đạn dược tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Quy%20tri%CC%80nh%20sa%CC%89n%20xua%CC%82%CC%81t%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_37.jpg" width="1500" height="1000" alt="Quy trình sản xuất đạn tại Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-lg shadow cursor-pointer group" data-lightbox data-src="./public/Quy%20tri%CC%80nh%20sa%CC%89n%20xua%CC%82%CC%81t%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_39.jpg" data-caption="Kiểm soát chặt chẽ từng chặng gia công đạn tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Quy%20tri%CC%80nh%20sa%CC%89n%20xua%CC%82%CC%81t%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_39.jpg" width="1500" height="1000" alt="Quy trình sản xuất đạn tại Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+        </div>
+        <p class="mt-2.5 text-sm text-[#1B241E]/75">
+          Quy trình sản xuất đạn với hàng chục chặng công nghệ khắt khe tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU
+        </p>
+      </div>
+
+      <!-- Đoạn 3 của Mục 2 -->
+      <div class="article-col px-5 sm:px-8 prose-body">
+        <p>
+          Một trong những công trình tiêu biểu là đề tài nghiên cứu đạn pháo phòng không 23x152mm xuyên cháy vạch đường (dùng cho pháo cao xạ ZU-23). Đây là loại đạn pháo vận tốc đầu nòng 980 m/s, có khả năng xuyên thủng thép dày 32mm, tiêu diệt hiệu quả các mục tiêu xe thiết giáp hạng nhẹ và lô cốt. Công trình được nghiên cứu trên cơ sở mẫu của Nga nhằm chủ động nguồn cung trong nước. Có sản phẩm mẫu để tham khảo, song những khác biệt về điều kiện sản xuất, trang thiết bị, vật tư và năng lực công nghệ đặt ra không ít thách thức đối với nhóm nghiên cứu. Khác với đạn nổ phá thông thường trước đây, loại đạn này đòi hỏi công nghệ xử lý nhiệt cực kỳ khắt khe cho đầu đạn để đạt độ cứng và độ bền tối ưu khi xuyên thép. Anh Hứa Minh Thành cho hay, riêng quy trình chế tạo phần đầu đạn đã trải qua tới 60 chặng công nghệ, chưa tính phần vỏ liều và tổng lắp thành viên. Trong suốt 3 năm nghiên cứu, nhóm đã thử nghiệm nhiều lần chế độ xử lý nhiệt khác nhau để sản phẩm đạt yêu cầu kỹ thuật. Sau khi đề tài hoàn thành, nhà máy đã sản xuất loạt “O” ổn định công nghệ với số lượng 2.000 viên để trang bị cho quân đội. Công trình đã giành giải nhất Giải thưởng Sáng tạo khoa học công nghệ Việt Nam (VIFOTEC) năm 2024. Trong khi đó, đạn bắn tỉa chính xác cao (7,62×54mm K53-BT và 12,7×108mm BT) có yêu cầu khắt khe hơn về dung sai chế tạo, với độ đảo trục đầu đạn cho phép chỉ 0,05 mm, so với mức 0,1mm của đạn thông thường. Thay vì đầu tư dây chuyền mới tốn kém, đội ngũ kỹ thuật đã cải tiến cơ cấu trên máy móc sẵn có, kiểm soát chặt chẽ từng chặng gia công. Đặc biệt, khi thiếu vật tư nguyên bản như mẫu, các kỹ sư đã chủ động tính toán lại toàn bộ thiết kế để sử dụng vật tư thay thế mà vẫn bảo đảm tỷ trọng và độ chuẩn xác.
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 15: ★ NỀN NHẤN ĐẶC BIỆT 3 – “Hỏa lực 23×152mm & Giải nhất VIFOTEC 2024” (3 ảnh + BOX gốc) -->
+      <section class="relative my-14 py-14 sm:py-20 bg-[#1F3A2E] text-[#F4F5EE] border-y border-[#C85A28] overflow-hidden">
+        <!-- Họa tiết vạch chia dung sai cơ khí mờ -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.08]" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+          <g stroke="#F4F5EE" stroke-width="1">
+            <line x1="0" y1="20" x2="1200" y2="20" stroke-opacity="0.3"></line>
+            <line x1="60" y1="10" x2="60" y2="30"></line>
+            <line x1="120" y1="14" x2="120" y2="26"></line>
+            <line x1="180" y1="14" x2="180" y2="26"></line>
+            <line x1="240" y1="10" x2="240" y2="30"></line>
+            <line x1="300" y1="14" x2="300" y2="26"></line>
+            <line x1="360" y1="14" x2="360" y2="26"></line>
+            <line x1="420" y1="10" x2="420" y2="30"></line>
+            <line x1="600" y1="8" x2="600" y2="32" stroke="#C85A28"></line>
+            <line x1="780" y1="10" x2="780" y2="30"></line>
+            <line x1="960" y1="10" x2="960" y2="30"></line>
+            <line x1="1140" y1="10" x2="1140" y2="30"></line>
+          </g>
+        </svg>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+          <!-- Nguyên văn BOX gốc -->
+          <aside class="bg-[#26392F]/90 border-l-4 border-[#C85A28] rounded-r-xl p-5 sm:p-6 mb-8 box-justify">
+            <p class="text-[#F4F5EE]">
+              Đạn pháo phòng không 23×152mm xuyên cháy vạch đường (dùng cho pháo cao xạ ZU-23). Đây là loại đạn pháo vận tốc đầu nòng 980 m/s, có khả năng xuyên thủng thép dày 32mm, tiêu diệt hiệu quả các mục tiêu xe thiết giáp hạng nhẹ và lô cốt.
+            </p>
+          </aside>
+
+          <!-- Bộ 3 ảnh kiểm tra chất lượng vỏ đạn tại Z113 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 shutter-grid">
+            <figure>
+              <div class="shutter-reveal overflow-hidden rounded-xl border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Kie%CC%82%CC%89m%20tra%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20vo%CC%89%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20Z113,%20%C4%91e%CC%82%CC%89%20la%CC%80m%20ra%20mo%CC%A3%CC%82t%20vie%CC%82n%20%C4%91a%CC%A3n%20pha%CC%89i%20tra%CC%89i%20qua%20ra%CC%82%CC%81t%20nhie%CC%82%CC%80u%20co%CC%82ng%20%C4%91oa%CC%A3n%20ky%CC%80%20co%CC%82ng.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" data-caption="Kiểm tra chất lượng vỏ đạn tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+                <img src="./public/Kie%CC%82%CC%89m%20tra%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20vo%CC%89%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20Z113,%20%C4%91e%CC%82%CC%89%20la%CC%80m%20ra%20mo%CC%A3%CC%82t%20vie%CC%82n%20%C4%91a%CC%A3n%20pha%CC%89i%20tra%CC%89i%20qua%20ra%CC%82%CC%81t%20nhie%CC%82%CC%80u%20co%CC%82ng%20%C4%91oa%CC%A3n%20ky%CC%80%20co%CC%82ng.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" width="1500" height="1000" alt="Kiểm tra chất lượng vỏ đạn tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+            </figure>
+            <figure>
+              <div class="shutter-reveal overflow-hidden rounded-xl border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Kie%CC%82%CC%89m%20tra%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20vo%CC%89%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20Z113,%20%C4%91e%CC%82%CC%89%20la%CC%80m%20ra%20mo%CC%A3%CC%82t%20vie%CC%82n%20%C4%91a%CC%A3n%20pha%CC%89i%20tra%CC%89i%20qua%20ra%CC%82%CC%81t%20nhie%CC%82%CC%80u%20co%CC%82ng%20%C4%91oa%CC%A3n%20ky%CC%80%20co%CC%82ng.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_15.jpg" data-caption="Kiểm định độ chính xác hình học vỏ đạn tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+                <img src="./public/Kie%CC%82%CC%89m%20tra%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20vo%CC%89%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20Z113,%20%C4%91e%CC%82%CC%89%20la%CC%80m%20ra%20mo%CC%A3%CC%82t%20vie%CC%82n%20%C4%91a%CC%A3n%20pha%CC%89i%20tra%CC%89i%20qua%20ra%CC%82%CC%81t%20nhie%CC%82%CC%80u%20co%CC%82ng%20%C4%91oa%CC%A3n%20ky%CC%80%20co%CC%82ng.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_15.jpg" width="1500" height="1000" alt="Kiểm tra chất lượng vỏ đạn tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+            </figure>
+            <figure>
+              <div class="shutter-reveal overflow-hidden rounded-xl border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Kie%CC%82%CC%89m%20tra%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20vo%CC%89%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20Z113,%20%C4%91e%CC%82%CC%89%20la%CC%80m%20ra%20mo%CC%A3%CC%82t%20vie%CC%82n%20%C4%91a%CC%A3n%20pha%CC%89i%20tra%CC%89i%20qua%20ra%CC%82%CC%81t%20nhie%CC%82%CC%80u%20co%CC%82ng%20%C4%91oa%CC%A3n%20ky%CC%80%20co%CC%82ng.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_19.jpg" data-caption="Kiểm tra chất lượng vỏ đạn trước công đoạn tổng lắp tại Z113. Ảnh: HOÀNG TRIỀU">
+                <img src="./public/Kie%CC%82%CC%89m%20tra%20cha%CC%82%CC%81t%20lu%CC%9Bo%CC%9B%CC%A3ng%20vo%CC%89%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20Z113,%20%C4%91e%CC%82%CC%89%20la%CC%80m%20ra%20mo%CC%A3%CC%82t%20vie%CC%82n%20%C4%91a%CC%A3n%20pha%CC%89i%20tra%CC%89i%20qua%20ra%CC%82%CC%81t%20nhie%CC%82%CC%80u%20co%CC%82ng%20%C4%91oa%CC%A3n%20ky%CC%80%20co%CC%82ng.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_19.jpg" width="1500" height="1075" alt="Kiểm tra chất lượng vỏ đạn tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+            </figure>
+          </div>
+          <p class="mt-2.5 text-xs sm:text-sm text-[#F4F5EE]/75">
+            Kiểm tra chất lượng vỏ đạn tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU
+          </p>
+        </div>
+      </section>
+
+      <!-- Đoạn 4 & 5 của Mục 2 -->
+      <div class="article-col px-5 sm:px-8 prose-body">
+        <p>
+          Một sản phẩm khác mà Trung tá quân nhân chuyên nghiệp Hứa Minh Thành tâm đắc là đạn pháo hải quân 30mm (dùng cho pháo AK-630), hiện đã được đưa vào sản xuất, phục vụ nhu cầu trang bị cho quân đội. Đây là dòng đạn phòng không trên tàu chiến. Điều đặc biệt là loại đạn cỡ lớn này được sản xuất trên nền dây chuyền đã được đầu tư từ năm 2008. Tận dụng tối đa máy móc hiện có, nhà máy chỉ bổ sung những thiết bị chịu lực lớn ở các chặng công nghệ khó, giúp tiết kiệm hàng ngàn tỷ đồng so với việc nhập khẩu đồng bộ dây chuyền mới. “Với anh em làm kỹ thuật, sản phẩm nào cũng có cái khó riêng, có những chi tiết nhỏ làm rất vất vả nhưng ít người biết. Điều quan trọng nhất là tự chủ được công nghệ để quân đội không phải phụ thuộc vào nguồn đạn nhập khẩu đắt đỏ”, anh Hứa Minh Thành chân thành chia sẻ.
+        </p>
+
+        <p>
+          Ở Phân xưởng A4B (Nhà máy Z113), Thiếu tá Nguyễn Văn Hiếu, Phó Quản đốc phân xưởng, lại đối diện với áp lực bảo đảm an toàn cho người lao động và duy trì chất lượng sản phẩm trong quá trình sản xuất hàng loạt. Đặc thù công việc tiềm ẩn nhiều nguy cơ gây mất an toàn, một sơ suất nhỏ cũng có thể dẫn đến hậu quả nghiêm trọng. Bởi vậy, việc tuân thủ nghiêm ngặt các quy định về bảo hộ lao động, kỷ luật sản xuất và kiểm định chất lượng đã trở thành nền nếp làm việc hàng ngày của cán bộ, công nhân phân xưởng. Theo Thiếu tá Nguyễn Văn Hiếu, mỗi viên đạn trước khi bàn giao cho quân đội đều phải đáp ứng đầy đủ các chỉ tiêu chất lượng đề ra. Công đoạn chính tổng lắp một viên đạn được hệ thống lại theo thứ tự: Lắp bộ lửa vào vỏ liều; cân, đổ thuốc phóng vào vỏ liều và lắp đầu đạn với vỏ liều; hoàn chỉnh lắp ngòi vào viên đạn; bao gói và bảo quản. Mỗi công đoạn đều đòi hỏi ở người lao động sự tập trung cao độ, tính cẩn trọng và ý thức trách nhiệm với sản phẩm do chính tay mình làm ra.
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 16: Sơ đồ 4 bước tổng lắp viên đạn + Lưới 4 ảnh 2x2 -->
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 my-12">
+        <!-- Sequential Step Flow -->
+        <div id="step-flow" class="relative mb-8">
+          <!-- Đường nối chạy ngang phía sau 4 thẻ (Desktop) -->
+          <div class="hidden lg:block absolute top-1/2 left-8 right-8 h-[3px] -translate-y-1/2 bg-[#1B241E]/12 rounded-full overflow-hidden pointer-events-none">
+            <div id="step-connector-fill" class="h-full w-full bg-[#C85A28] origin-left scale-x-0"></div>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="step-card bg-[#FBF9F4] border border-[#1B241E]/15 rounded-xl p-4 transition-all duration-300 shadow-sm flex items-center">
+              <p class="font-sans font-semibold text-sm text-[#1B241E]">Lắp bộ lửa vào vỏ liều</p>
+            </div>
+            <div class="step-card bg-[#FBF9F4] border border-[#1B241E]/15 rounded-xl p-4 transition-all duration-300 shadow-sm flex items-center">
+              <p class="font-sans font-semibold text-sm text-[#1B241E]">Cân, đổ thuốc phóng vào vỏ liều và lắp đầu đạn với vỏ liều</p>
+            </div>
+            <div class="step-card bg-[#FBF9F4] border border-[#1B241E]/15 rounded-xl p-4 transition-all duration-300 shadow-sm flex items-center">
+              <p class="font-sans font-semibold text-sm text-[#1B241E]">Hoàn chỉnh lắp ngòi vào viên đạn</p>
+            </div>
+            <div class="step-card bg-[#FBF9F4] border border-[#1B241E]/15 rounded-xl p-4 transition-all duration-300 shadow-sm flex items-center">
+              <p class="font-sans font-semibold text-sm text-[#1B241E]">Bao gói và bảo quản</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lưới 4 ảnh 2x2 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 shutter-grid">
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group relative" data-lightbox data-src="./public/Sa%CC%82%CC%81n%20tu%20bo%CC%A3%CC%82%20lu%CC%9B%CC%89a%20va%CC%80o%20vo%CC%89%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20Z113.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" data-caption="Công đoạn 1–2: Sấn tụ bộ lửa vào vỏ đạn tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Sa%CC%82%CC%81n%20tu%20bo%CC%A3%CC%82%20lu%CC%9B%CC%89a%20va%CC%80o%20vo%CC%89%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20Z113.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_1.jpg" width="1500" height="1001" alt="Sấn tụ bộ lửa vào vỏ đạn tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <figcaption class="mt-2 text-xs sm:text-sm text-[#1B241E]/80">Sấn tụ bộ lửa vào vỏ đạn tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU</figcaption>
+          </figure>
+
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group relative" data-lightbox data-src="./public/La%CC%86%CC%81p%20ngo%CC%80i%20no%CC%82%CC%89%20cho%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20Z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_1%20(1).jpg" data-caption="Lắp ngòi (1): Lắp ngòi nổ cho đạn tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/La%CC%86%CC%81p%20ngo%CC%80i%20no%CC%82%CC%89%20cho%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20Z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_1%20(1).jpg" width="1500" height="1001" alt="Lắp ngòi nổ cho đạn tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <figcaption class="mt-2 text-xs sm:text-sm text-[#1B241E]/80">Lắp ngòi nổ cho đạn tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU</figcaption>
+          </figure>
+
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group relative" data-lightbox data-src="./public/La%CC%86%CC%81p%20ngo%CC%80i%20no%CC%82%CC%89%20cho%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20Z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_7.jpg" data-caption="Lắp ngòi (2): Hoàn chỉnh lắp ngòi vào viên đạn tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/La%CC%86%CC%81p%20ngo%CC%80i%20no%CC%82%CC%89%20cho%20%C4%91a%CC%A3n%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20Z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_7.jpg" width="1500" height="1000" alt="Hoàn chỉnh lắp ngòi vào viên đạn tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <figcaption class="mt-2 text-xs sm:text-sm text-[#1B241E]/80">Hoàn chỉnh lắp ngòi vào viên đạn tại Z113. Ảnh: HOÀNG TRIỀU</figcaption>
+          </figure>
+
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group relative" data-lightbox data-src="./public/Co%CC%82ng%20nha%CC%82n%20Nha%CC%80%20ma%CC%81y%20Z113%20(To%CC%82%CC%89ng%20cu%CC%A3c%20Co%CC%82ng%20nghie%CC%A3%CC%82p%20quo%CC%82%CC%81c%20pho%CC%80ng)%20tie%CC%82%CC%81n%20ha%CC%80nh%20to%CC%82%CC%89ng%20la%CC%86%CC%81p%20%C4%91a%CC%A3n.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_11.jpg" data-caption="Tổng lắp: Công nhân Nhà máy Z113 (Tổng cục Công nghiệp quốc phòng) tiến hành tổng lắp đạn. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/Co%CC%82ng%20nha%CC%82n%20Nha%CC%80%20ma%CC%81y%20Z113%20(To%CC%82%CC%89ng%20cu%CC%A3c%20Co%CC%82ng%20nghie%CC%A3%CC%82p%20quo%CC%82%CC%81c%20pho%CC%80ng)%20tie%CC%82%CC%81n%20ha%CC%80nh%20to%CC%82%CC%89ng%20la%CC%86%CC%81p%20%C4%91a%CC%A3n.%20A%CC%89NH%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_11.jpg" width="1500" height="1051" alt="Công nhân Nhà máy Z113 tiến hành tổng lắp đạn" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <figcaption class="mt-2 text-xs sm:text-sm text-[#1B241E]/80">Công nhân Nhà máy Z113 tiến hành tổng lắp đạn. Ảnh: HOÀNG TRIỀU</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Đoạn 6 của Mục 2 -->
+      <div class="article-col px-5 sm:px-8 prose-body">
+        <p>
+          Hướng tới năm 2030, Nhà máy Z113 đặt mục tiêu duy trì đà tăng trưởng hai con số hàng năm, trở thành doanh nghiệp quốc phòng, an ninh lưỡng dụng, hiện đại và phát triển bền vững. Cùng với đầu tư cho khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số, nhà máy chú trọng xây dựng đội ngũ cán bộ khoa học, thu hút nhân tài, tạo điều kiện để những kỹ sư trẻ trực tiếp đảm nhiệm các đề tài nghiên cứu có hàm lượng khoa học cao, đồng thời chăm lo đời sống người lao động.
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 17: Cụm 7 ảnh quy trình làm UAV tại Z113 (2 ảnh nhân vật + 5 ảnh lắp ráp) -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 my-12">
+        <!-- 2 ảnh nhân vật Đại úy Trần Kiên Trung -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/%C4%90a%CC%A3i%20u%CC%81y%20Tra%CC%82%CC%80n%20Kie%CC%82n%20Trung%20(a%CC%81o%20xanh),%20tro%CC%9B%CC%A3%20ly%CC%81%20Pho%CC%80ng%20Nghie%CC%82n%20cu%CC%9B%CC%81u%20pha%CC%81t%20trie%CC%82%CC%89n,%20tru%CC%9B%CC%A3c%20tie%CC%82%CC%81p%20tham%20gia%20nghie%CC%82n%20cu%CC%9B%CC%81u,%20pha%CC%81t%20trie%CC%82%CC%89n%20ca%CC%81c%20do%CC%80ng%20sa%CC%89n%20pha%CC%82%CC%89m%20UAV%20TA%CC%A3I%20Z113.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_2.jpg" data-caption="Đại úy Trần Kiên Trung (áo xanh), trợ lý Phòng Nghiên cứu phát triển Nhà máy Z113 cùng đội ngũ kỹ thuật lắp ráp UAV. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/%C4%90a%CC%A3i%20u%CC%81y%20Tra%CC%82%CC%80n%20Kie%CC%82n%20Trung%20(a%CC%81o%20xanh),%20tro%CC%9B%CC%A3%20ly%CC%81%20Pho%CC%80ng%20Nghie%CC%82n%20cu%CC%9B%CC%81u%20pha%CC%81t%20trie%CC%82%CC%89n,%20tru%CC%9B%CC%A3c%20tie%CC%82%CC%81p%20tham%20gia%20nghie%CC%82n%20cu%CC%9B%CC%81u,%20pha%CC%81t%20trie%CC%82%CC%89n%20ca%CC%81c%20do%CC%80ng%20sa%CC%89n%20pha%CC%82%CC%89m%20UAV%20TA%CC%A3I%20Z113.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_2.jpg" width="1500" height="1000" alt="Đại úy Trần Kiên Trung cùng đội ngũ lắp ráp UAV tại Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-xl shadow cursor-pointer group" data-lightbox data-src="./public/%C4%90a%CC%A3i%20u%CC%81y%20Tra%CC%82%CC%80n%20Kie%CC%82n%20Trung%20(a%CC%81o%20xanh),%20tro%CC%9B%CC%A3%20ly%CC%81%20Pho%CC%80ng%20Nghie%CC%82n%20cu%CC%9B%CC%81u%20pha%CC%81t%20trie%CC%82%CC%89n,%20tru%CC%9B%CC%A3c%20tie%CC%82%CC%81p%20tham%20gia%20nghie%CC%82n%20cu%CC%9B%CC%81u,%20pha%CC%81t%20trie%CC%82%CC%89n%20ca%CC%81c%20do%CC%80ng%20sa%CC%89n%20pha%CC%82%CC%89m%20UAV%20TA%CC%A3I%20Z113.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_3.jpg" data-caption="Đại úy Trần Kiên Trung kiểm tra hệ thống điều khiển và mạch điện tử UAV tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/%C4%90a%CC%A3i%20u%CC%81y%20Tra%CC%82%CC%80n%20Kie%CC%82n%20Trung%20(a%CC%81o%20xanh),%20tro%CC%9B%CC%A3%20ly%CC%81%20Pho%CC%80ng%20Nghie%CC%82n%20cu%CC%9B%CC%81u%20pha%CC%81t%20trie%CC%82%CC%89n,%20tru%CC%9B%CC%A3c%20tie%CC%82%CC%81p%20tham%20gia%20nghie%CC%82n%20cu%CC%9B%CC%81u,%20pha%CC%81t%20trie%CC%82%CC%89n%20ca%CC%81c%20do%CC%80ng%20sa%CC%89n%20pha%CC%82%CC%89m%20UAV%20TA%CC%A3I%20Z113.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_3.jpg" width="1500" height="1112" alt="Đại úy Trần Kiên Trung kiểm tra UAV tại Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+        </div>
+
+        <!-- Dải 5 ảnh lắp ráp phụ kiện UAV -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-lg shadow cursor-pointer group" data-lightbox data-src="./public/La%CC%86%CC%81p%20ra%CC%81p%20ca%CC%81c%20phu%CC%A3%20kie%CC%A3%CC%82n%20UAV%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_1.jpg" data-caption="Lắp ráp các phụ kiện UAV tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/La%CC%86%CC%81p%20ra%CC%81p%20ca%CC%81c%20phu%CC%A3%20kie%CC%A3%CC%82n%20UAV%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_1.jpg" width="1500" height="1000" alt="Lắp ráp các phụ kiện UAV tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-lg shadow cursor-pointer group" data-lightbox data-src="./public/La%CC%86%CC%81p%20ra%CC%81p%20ca%CC%81c%20phu%CC%A3%20kie%CC%A3%CC%82n%20UAV%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_7.jpg" data-caption="Hoàn thiện khung và cụm động cơ UAV tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/La%CC%86%CC%81p%20ra%CC%81p%20ca%CC%81c%20phu%CC%A3%20kie%CC%A3%CC%82n%20UAV%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_7.jpg" width="1500" height="1000" alt="Lắp ráp phụ kiện UAV tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-lg shadow cursor-pointer group" data-lightbox data-src="./public/La%CC%86%CC%81p%20ra%CC%81p%20ca%CC%81c%20phu%CC%A3%20kie%CC%A3%CC%82n%20UAV%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_39.jpg" data-caption="Kiểm tra các chi tiết cơ khí và điện tử trên UAV tại Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/La%CC%86%CC%81p%20ra%CC%81p%20ca%CC%81c%20phu%CC%A3%20kie%CC%A3%CC%82n%20UAV%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_39.jpg" width="1500" height="1000" alt="Lắp ráp phụ kiện UAV tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-lg shadow cursor-pointer group" data-lightbox data-src="./public/La%CC%86%CC%81p%20ra%CC%81p%20ca%CC%81c%20phu%CC%A3%20kie%CC%A3%CC%82n%20UAV%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_44.jpg" data-caption="Cân chỉnh hệ thống bay không người lái tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/La%CC%86%CC%81p%20ra%CC%81p%20ca%CC%81c%20phu%CC%A3%20kie%CC%A3%CC%82n%20UAV%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_44.jpg" width="1500" height="1000" alt="Lắp ráp phụ kiện UAV tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+          <figure class="col-span-2 sm:col-span-1">
+            <div class="shutter-reveal overflow-hidden rounded-lg shadow cursor-pointer group" data-lightbox data-src="./public/La%CC%86%CC%81p%20ra%CC%81p%20ca%CC%81c%20phu%CC%A3%20kie%CC%A3%CC%82n%20UAV%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_50.jpg" data-caption="Quy trình lắp ráp thiết bị bay không người lái (UAV) tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/La%CC%86%CC%81p%20ra%CC%81p%20ca%CC%81c%20phu%CC%A3%20kie%CC%A3%CC%82n%20UAV%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_50.jpg" width="1500" height="1000" alt="Lắp ráp phụ kiện UAV tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+          </figure>
+        </div>
+        <p class="mt-2.5 text-sm text-[#1B241E]/75">
+          Đội ngũ kỹ sư trẻ Nhà máy Z113 làm chủ quy trình nghiên cứu, lắp ráp phương tiện bay không người lái (UAV). Ảnh: HOÀNG TRIỀU
+        </p>
+      </div>
+
+      <!-- VỊ TRÍ 18: BOX 2 (9 ảnh – Lưới trưng bày 3x3 Gallery) -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 my-12">
+        <aside class="relative rounded-2xl bg-[#1F3A2E] text-[#F4F5EE] p-6 sm:p-10 shadow-xl overflow-hidden border border-[#C85A28]/40">
+          <!-- Topographic Contour SVG -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.06]" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g fill="none" stroke="#F4F5EE" stroke-width="1.2">
+              <path d="M-40 120 C 200 60, 440 200, 700 120 C 860 70, 960 150, 1060 100"></path>
+              <path d="M-40 300 C 200 240, 440 380, 700 300 C 860 250, 960 330, 1060 280"></path>
+              <path d="M-40 480 C 200 420, 440 560, 700 480 C 860 430, 960 510, 1060 460"></path>
+            </g>
+          </svg>
+
+          <div class="relative z-10">
+            <div class="box-justify text-[#F4F5EE]/95 mb-8 max-w-4xl">
+              <p>
+                Bên cạnh nhiệm vụ sản xuất phục vụ quốc phòng, Nhà máy Z113 chú trọng phát triển, xuất khẩu các sản phẩm kinh tế. Tại Triển lãm Quốc phòng quốc tế Việt Nam 2026, nhà máy trưng bày một số sản phẩm nổi bật như phương tiện bay không người lái (UAV); các loại đạn và vật liệu nổ; các sản phẩm cơ khí chính xác, mũi khoan khai thác; trang thiết bị phòng cháy, chữa cháy…
+              </p>
+            </div>
+
+            <!-- Lưới trưng bày 9 ảnh (3x3 Gallery) -->
+            <div class="shutter-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_3.jpg" data-caption="Các sản phẩm nổi bật tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_3.jpg" width="1500" height="1000" alt="Sản phẩm nổi bật tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_4.jpg" data-caption="Các sản phẩm nổi bật tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_4.jpg" width="1500" height="1001" alt="Sản phẩm nổi bật tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_6.jpg" data-caption="Các sản phẩm nổi bật tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_6.jpg" width="1500" height="1001" alt="Sản phẩm nổi bật tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_8.jpg" data-caption="Các sản phẩm nổi bật tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_8.jpg" width="1500" height="925" alt="Sản phẩm nổi bật tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_10.jpg" data-caption="Các sản phẩm nổi bật tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_10.jpg" width="1500" height="1000" alt="Sản phẩm nổi bật tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_12.jpg" data-caption="Các sản phẩm nổi bật tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_12.jpg" width="1500" height="1001" alt="Sản phẩm nổi bật tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_13.jpg" data-caption="Các sản phẩm nổi bật tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_13.jpg" width="1500" height="1000" alt="Sản phẩm nổi bật tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_16.jpg" data-caption="Các sản phẩm nổi bật tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_16.jpg" width="1500" height="1000" alt="Sản phẩm nổi bật tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+              <figure>
+                <div class="shutter-reveal overflow-hidden rounded-lg border border-[#F4F5EE]/15 cursor-pointer group" data-lightbox data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_17.jpg" data-caption="Các sản phẩm nổi bật tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU">
+                  <img src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_17.jpg" width="1500" height="1001" alt="Sản phẩm nổi bật tại Nhà máy Z113" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+              </figure>
+            </div>
+            <p class="mt-3 text-xs sm:text-sm text-[#F4F5EE]/75">
+              Các sản phẩm quốc phòng và kinh tế nổi bật tại Nhà máy Z113. Ảnh: HOÀNG TRIỀU
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- VỊ TRÍ 19: ★ NỀN NHẤN ĐẶC BIỆT 4 – “Tiếp nối các thế hệ” (1 ảnh) -->
+      <section class="relative my-14 py-14 sm:py-20 bg-[#26392F] text-[#F4F5EE] overflow-hidden border-y border-[#C85A28]/40">
+        <!-- Topographic Contour SVG -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-[0.06]" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#F4F5EE" stroke-width="1.2">
+            <path d="M-40 150 C 260 70, 520 250, 820 150 C 1020 80, 1140 170, 1260 120"></path>
+            <path d="M-40 350 C 260 270, 520 450, 820 350 C 1020 280, 1140 370, 1260 320"></path>
+          </g>
+        </svg>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
+          <figure>
+            <div class="shutter-reveal overflow-hidden rounded-2xl border border-[#C85A28]/50 shadow-2xl cursor-pointer group" data-lightbox data-src="./public/%C4%90a%CC%A3i%20u%CC%81y%20Tra%CC%82%CC%80n%20Kie%CC%82n%20Trung%20Z113%20(a%CC%81o%20xanh)%20va%CC%80%20ba.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_2.jpg" data-caption="Đại úy Trần Kiên Trung (Nhà máy Z113) và ba — câu chuyện tiếp nối truyền thống qua các thế hệ ở làng quân giới. Ảnh: HOÀNG TRIỀU">
+              <img src="./public/%C4%90a%CC%A3i%20u%CC%81y%20Tra%CC%82%CC%80n%20Kie%CC%82n%20Trung%20Z113%20(a%CC%81o%20xanh)%20va%CC%80%20ba.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U_2.jpg" width="1500" height="1000" alt="Đại úy Trần Kiên Trung Z113 và ba" loading="lazy" decoding="async" class="hero-vh-cap w-full h-auto max-h-[72vh] object-cover group-hover:scale-[1.02] transition-transform duration-500">
+            </div>
+            <figcaption class="mt-4 text-sm text-[#F4F5EE]/85">
+              Đại úy Trần Kiên Trung (Nhà máy Z113) và ba — hình ảnh tiếp nối truyền thống nhiều thế hệ ở làng quân giới. Ảnh: HOÀNG TRIỀU
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Đoạn kết bài (Đoạn 7 của Mục 2) -->
+      <div class="article-col px-5 sm:px-8 prose-body pt-4">
+        <p>
+          Ở những làng quân giới như Z129, Z113, niềm tự hào về nghề nghiệp đã được vun đắp qua nhiều thế hệ. Những người đi trước để lại kinh nghiệm, truyền thống và tình yêu nghề; những người đi sau tiếp nối bằng tri thức khoa học, sức trẻ và khát vọng sáng tạo. Cứ thế, các thế hệ lại góp thêm một phần trí tuệ, công sức, bồi đắp năng lực tự chủ công nghệ của ngành quân giới, đóng góp công sức vào công cuộc bảo vệ Tổ quốc, bảo vệ bình yên cho nhân dân.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL
+  ========================================================== -->
+  <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#1B241E]/94 lightbox-backdrop p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div id="lightbox-counter" class="absolute top-4 left-4 sm:top-6 sm:left-6 px-3.5 py-1.5 rounded-full bg-[#1F3A2E]/90 border border-[#F4F5EE]/20 text-[#F4F5EE] font-tech text-xs font-bold tracking-widest uppercase">
+      1 / 69
+    </div>
+    <button id="lightbox-close" type="button" aria-label="Đóng ảnh" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-[#1F3A2E] border border-[#F4F5EE]/25 text-[#F4F5EE] hover:bg-[#C85A28] hover:border-[#C85A28] flex items-center justify-center transition-colors cursor-pointer z-10">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+
+    <button id="lightbox-prev" type="button" aria-label="Ảnh trước" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#1F3A2E]/90 border border-[#F4F5EE]/25 text-[#F4F5EE] hover:bg-[#C85A28] hover:border-[#C85A28] flex items-center justify-center transition-colors cursor-pointer z-10">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+
+    <button id="lightbox-next" type="button" aria-label="Ảnh tiếp theo" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#1F3A2E]/90 border border-[#F4F5EE]/25 text-[#F4F5EE] hover:bg-[#C85A28] hover:border-[#C85A28] flex items-center justify-center transition-colors cursor-pointer z-10">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+
+    <div class="max-w-5xl w-full flex flex-col items-center px-8 sm:px-14">
+      <img id="lightbox-img" src="" alt="" decoding="async" class="hero-vh-cap max-h-[78vh] w-auto max-w-full rounded-xl shadow-2xl object-contain border border-[#F4F5EE]/15">
+      <p id="lightbox-caption" class="mt-4 text-center text-sm sm:text-base text-[#F4F5EE]/90 max-w-3xl font-sans leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VANILLA JS + GSAP SCROLLTRIGGER
+  ========================================================== -->
+  <script>
+    /**
+     * CẤU HÌNH ĐƯỜNG DẪN HÌNH ẢNH (dễ dàng cập nhật hàng loạt khi đẩy lên CDN/CMS)
+     * - IMAGE_BASE_URL: đổi tiền tố thư mục ảnh nếu cần (vd: 'https://cdn.sggp.org.vn/bai3/')
+     * - IMAGE_LINK_OVERRIDES: ánh xạ từng tên tệp (vd: 'mo-t-go-c-...jpg': 'https://...')
+     */
+    const IMAGE_BASE_URL = '';
+    const IMAGE_LINK_OVERRIDES = {};
+
+    const encodeFileSegment = (decodedName) =>
+      encodeURIComponent(decodedName).replace(/%2C/gi, ',').replace(/%28/gi, '(').replace(/%29/gi, ')');
+
+    const resolveImageUrl = (rawSrc) => {
+      if (!rawSrc) return '';
+      if (/^https?:\/\//i.test(rawSrc) || rawSrc.startsWith('data:')) return rawSrc;
+      const fileName = rawSrc.split('/').pop();
+      if (fileName && IMAGE_LINK_OVERRIDES[fileName]) {
+        return IMAGE_LINK_OVERRIDES[fileName];
+      }
+      if (IMAGE_BASE_URL && (rawSrc.startsWith('/') || rawSrc.startsWith('./public/'))) {
+        return IMAGE_BASE_URL.replace(/\/$/, '') + '/' + fileName;
+      }
+      if (window.location.protocol === 'file:' && rawSrc.startsWith('/')) {
+        return './public/' + fileName;
+      }
+      return rawSrc;
+    };
+
+    const buildRetryCandidates = (initialSrc) => {
+      const candidates = [];
+      const fileName = (initialSrc || '').split('/').pop() || '';
+      if (!fileName) return candidates;
+      const pushUnique = (u) => {
+        if (u && u !== initialSrc && !candidates.includes(u)) candidates.push(u);
+      };
+      const isFileProtocol = window.location.protocol === 'file:';
+      let decoded = fileName;
+      try { decoded = decodeURIComponent(fileName); } catch (_) {}
+      const nfcEncoded = encodeFileSegment(decoded.normalize('NFC'));
+      const nfdEncoded = encodeFileSegment(decoded.normalize('NFD'));
+
+      if (isFileProtocol) {
+        pushUnique('./public/' + nfdEncoded);
+        pushUnique('./public/' + nfcEncoded);
+        pushUnique('./' + nfdEncoded);
+        pushUnique('./' + nfcEncoded);
+      } else {
+        pushUnique('./public/' + nfdEncoded);
+        pushUnique('./public/' + nfcEncoded);
+        pushUnique('/' + nfdEncoded);
+        pushUnique('/' + nfcEncoded);
+        pushUnique('./' + nfdEncoded);
+      }
+      return candidates;
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Detect CMS iframe embed to prevent vh feedback loops & ensure iframe-resizer height sync
+      let isEmbeddedIframe = false;
+      try {
+        isEmbeddedIframe = window.self !== window.top;
+      } catch (_) {
+        isEmbeddedIframe = true;
+      }
+      if (isEmbeddedIframe) {
+        document.documentElement.classList.add('is-embedded-iframe');
+      }
+
+      let heightNotifyTimer = null;
+      const notifyParentHeight = () => {
+        if (!isEmbeddedIframe) return;
+        window.clearTimeout(heightNotifyTimer);
+        heightNotifyTimer = window.setTimeout(() => {
+          try {
+            if (window.parentIFrame && typeof window.parentIFrame.size === 'function') {
+              window.parentIFrame.size();
+            }
+            const h = Math.max(
+              document.body ? document.body.scrollHeight : 0,
+              document.documentElement ? document.documentElement.scrollHeight : 0
+            );
+            if (h > 0 && window.parent) {
+              window.parent.postMessage({ type: 'sggp-iframe-resize', height: h }, '*');
+            }
+          } catch (_) {}
+        }, 120);
+      };
+
+      if (isEmbeddedIframe && typeof ResizeObserver === 'function' && document.body) {
+        const ro = new ResizeObserver(notifyParentHeight);
+        ro.observe(document.body);
+      }
+
+      // 0. Optimize image decoding + apply centralized link overrides + smart path retry
+      document.querySelectorAll('[data-lightbox]').forEach((el) => {
+        const orig = el.getAttribute('data-src');
+        if (orig) el.setAttribute('data-src', resolveImageUrl(orig));
+      });
+
+      let refreshTimer = null;
+      const scheduleLayoutRefresh = () => {
+        notifyParentHeight();
+        if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === 'function') {
+          window.clearTimeout(refreshTimer);
+          refreshTimer = window.setTimeout(() => window.ScrollTrigger.refresh(), 180);
+        }
+      };
+
+      document.querySelectorAll('img').forEach((img) => {
+        if (!img.hasAttribute('decoding')) img.decoding = 'async';
+        const rawSrc = img.getAttribute('src');
+        if (rawSrc) {
+          const resolved = resolveImageUrl(rawSrc);
+          if (resolved !== rawSrc) img.setAttribute('src', resolved);
+        }
+
+        const retryList = buildRetryCandidates(img.getAttribute('src') || '');
+
+        const handleMissingImage = () => {
+          const curSrc = img.getAttribute('src') || '';
+          if (!curSrc) return;
+          const step = Number(img.dataset.retryStep || '0');
+
+          if (step < retryList.length) {
+            img.dataset.retryStep = String(step + 1);
+            img.setAttribute('src', retryList[step]);
+            return;
+          }
+
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = '1';
+
+          if (img.id === 'hero-bg-illustration' || img.getAttribute('aria-hidden') === 'true' || img.id === 'lightbox-img') {
+            img.style.opacity = '0';
+            return;
+          }
+
+          const parent = img.parentElement;
+          if (!parent) return;
+          const label = img.getAttribute('alt') || 'Ảnh tư liệu • Hoàng Triều';
+
+          const fallback = document.createElement('div');
+          fallback.className = 'img-fallback-card w-full h-full aspect-[3/2]';
+          fallback.innerHTML =
+            '<span class="font-tech text-[11px] uppercase tracking-[0.2em] text-[#C85A28] font-bold mb-2">ẢNH TƯ LIỆU • HOÀNG TRIỀU</span>' +
+            '<p class="text-xs sm:text-sm text-[#F4F5EE]/90 font-medium max-w-md leading-relaxed"></p>';
+          fallback.querySelector('p').textContent = label;
+
+          img.style.display = 'none';
+          parent.appendChild(fallback);
+          scheduleLayoutRefresh();
+        };
+
+        img.addEventListener('load', scheduleLayoutRefresh);
+        img.addEventListener('error', handleMissingImage);
+        // Only check eager images that already finished failing before DOMContentLoaded;
+        // never trigger on loading="lazy" images that have not been scrolled into view yet.
+        const isLazy = img.getAttribute('loading') === 'lazy';
+        if (!isLazy && img.complete && img.naturalWidth === 0 && img.currentSrc) {
+          handleMissingImage();
+        }
+      });
+
+      // 1. Lightbox Gallery Logic (continuous navigation + mobile swipe)
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+
+      const galleryItems = Array.from(document.querySelectorAll('[data-lightbox]')).map((el) => ({
+        el,
+        src: el.getAttribute('data-src') || '',
+        caption: el.getAttribute('data-caption') || ''
+      })).filter((item) => item.src);
+
+      let currentLightboxIdx = 0;
+
+      const renderLightboxSlide = (idx) => {
+        if (!galleryItems.length || !lightboxImg) return;
+        currentLightboxIdx = (idx + galleryItems.length) % galleryItems.length;
+        const item = galleryItems[currentLightboxIdx];
+        lightboxImg.style.opacity = '1';
+        delete lightboxImg.dataset.fallbackApplied;
+        delete lightboxImg.dataset.retryStep;
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.caption;
+        if (lightboxCaption) lightboxCaption.textContent = item.caption;
+        if (lightboxCounter) lightboxCounter.textContent = `${currentLightboxIdx + 1} / ${galleryItems.length}`;
+      };
+
+      const openLightboxAt = (idx) => {
+        if (!lightbox) return;
+        renderLightboxSlide(idx);
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        if (!isEmbeddedIframe) document.body.style.overflow = 'hidden';
+      };
+
+      const closeLightbox = () => {
+        if (!lightbox) return;
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+        if (!isEmbeddedIframe) document.body.style.overflow = '';
+      };
+
+      galleryItems.forEach((item, idx) => {
+        item.el.addEventListener('click', () => openLightboxAt(idx));
+      });
+
+      if (lightboxPrev) {
+        lightboxPrev.addEventListener('click', (e) => {
+          e.stopPropagation();
+          renderLightboxSlide(currentLightboxIdx - 1);
+        });
+      }
+      if (lightboxNext) {
+        lightboxNext.addEventListener('click', (e) => {
+          e.stopPropagation();
+          renderLightboxSlide(currentLightboxIdx + 1);
+        });
+      }
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+
+        // Mobile touch-swipe support
+        let touchStartX = 0;
+        lightbox.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        lightbox.addEventListener('touchend', (e) => {
+          const deltaX = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(deltaX) > 48) {
+            renderLightboxSlide(currentLightboxIdx + (deltaX < 0 ? 1 : -1));
+          }
+        }, { passive: true });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox || lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') renderLightboxSlide(currentLightboxIdx - 1);
+        else if (e.key === 'ArrowRight') renderLightboxSlide(currentLightboxIdx + 1);
+      });
+
+      // Helper to display final static states cleanly (reduced motion, no GSAP, or full-height CMS iframe)
+      const applyStaticFinalStates = () => {
+        document.querySelectorAll('.counter-up').forEach((el) => {
+          const target = parseInt(el.getAttribute('data-target') || '0', 10);
+          el.textContent = target >= 1000 ? target.toLocaleString('vi-VN') : String(target);
+        });
+        document.querySelectorAll('.step-card').forEach((el) => {
+          el.style.opacity = '1';
+          el.style.borderColor = '#C85A28';
+        });
+        const connector = document.getElementById('step-connector-fill');
+        if (connector) connector.style.transform = 'scaleX(1)';
+        document.querySelectorAll('.svg-draw-circle').forEach((el) => {
+          el.style.strokeDashoffset = '0';
+        });
+      };
+
+      // 2. GSAP + ScrollTrigger Scrollytelling (with fail-safe & CMS iframe guard)
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isFullHeightIframe = isEmbeddedIframe && (document.documentElement.scrollHeight <= window.innerHeight + 120);
+
+      if (window.gsap && window.ScrollTrigger && !prefersReducedMotion && !isFullHeightIframe) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 2A. Hero Poster Entrance + Background Illustration Parallax + 3D Layered Photo Cards
+        gsap.from('.hero-stagger', {
+          y: 22,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.14,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity'
+        });
+
+        gsap.from('#hero-card-center', {
+          y: 44,
+          opacity: 0,
+          duration: 0.95,
+          delay: 0.25,
+          ease: 'power3.out',
+          clearProps: 'opacity'
+        });
+        gsap.from(['#hero-card-left', '#hero-card-right'], {
+          y: 60,
+          opacity: 0,
+          duration: 1.0,
+          delay: 0.4,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'opacity'
+        });
+
+        const heroBgIllust = document.getElementById('hero-bg-illustration');
+        const heroSection = document.getElementById('hero-section');
+        if (heroBgIllust) {
+          gsap.fromTo(
+            heroBgIllust,
+            { scale: 1.05, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 0.3,
+              duration: 1.4,
+              ease: 'power2.out',
+              clearProps: 'opacity'
+            }
+          );
+          if (heroSection) {
+            gsap.to(heroBgIllust, {
+              yPercent: 10,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: heroSection,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true
+              }
+            });
+          }
+        }
+
+        if (heroSection && window.innerWidth >= 768) {
+          gsap.to('#hero-card-left', {
+            y: -48,
+            x: -14,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroSection,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true
+            }
+          });
+          gsap.to('#hero-card-center', {
+            y: -22,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroSection,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true
+            }
+          });
+          gsap.to('#hero-card-right', {
+            y: -62,
+            x: 14,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroSection,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true
+            }
+          });
+        }
+
+        // 2B. Scroll Background Morph: #EEF3EC (Z129) -> #F5F1E8 (Z113)
+        const morphContainer = document.getElementById('morph-container');
+        const muc2 = document.getElementById('muc-2-z113');
+        if (morphContainer && muc2) {
+          gsap.to(morphContainer, {
+            backgroundColor: '#F5F1E8',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: muc2,
+              start: 'top 65%',
+              end: 'top 25%',
+              scrub: true
+            }
+          });
+        }
+
+        // 2C. Stagger Wave Shutter Reveal (never hides content; fastScrollEnd ensures instant reveal on fast scroll)
+        gsap.utils.toArray('.shutter-grid').forEach((grid) => {
+          const items = grid.querySelectorAll('.shutter-reveal');
+          if (!items.length) return;
+          gsap.fromTo(
+            items,
+            { clipPath: 'inset(6% 0% 6% 0%)', opacity: 0.78 },
+            {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              opacity: 1,
+              duration: 0.7,
+              stagger: 0.07,
+              ease: 'power2.out',
+              clearProps: 'clipPath,opacity',
+              scrollTrigger: {
+                trigger: grid,
+                start: 'top 90%',
+                once: true,
+                fastScrollEnd: true
+              }
+            }
+          );
+        });
+
+        gsap.utils.toArray('.shutter-reveal').forEach((box) => {
+          if (box.closest('.shutter-grid')) return;
+          gsap.fromTo(
+            box,
+            { clipPath: 'inset(6% 0% 6% 0%)', opacity: 0.78 },
+            {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              opacity: 1,
+              duration: 0.8,
+              ease: 'power2.out',
+              clearProps: 'clipPath,opacity',
+              scrollTrigger: {
+                trigger: box,
+                start: 'top 90%',
+                once: true,
+                fastScrollEnd: true
+              }
+            }
+          );
+        });
+
+        // 2D. Microscope Zoom on NAD7 Focal Image + Micro-Precision SVG Draw & Pulse (0,05mm)
+        const nad7FocalImg = document.getElementById('nad7-focal-img');
+        if (nad7FocalImg) {
+          gsap.fromTo(
+            nad7FocalImg,
+            { scale: 1.08 },
+            {
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: nad7FocalImg,
+                start: 'top 85%',
+                end: 'bottom 25%',
+                scrub: true
+              }
+            }
+          );
+        }
+
+        gsap.utils.toArray('.micro-zoom-card').forEach((card) => {
+          const circle = card.querySelector('.svg-draw-circle');
+          const pulseRing = card.querySelector('.svg-pulse-ring');
+          gsap.fromTo(
+            card,
+            { scale: 0.96, opacity: 0.75 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.65,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 90%',
+                once: true,
+                fastScrollEnd: true
+              }
+            }
+          );
+          if (circle) {
+            gsap.to(circle, {
+              strokeDashoffset: 0,
+              duration: 1.2,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 90%',
+                once: true,
+                fastScrollEnd: true
+              },
+              onComplete: () => {
+                if (pulseRing) {
+                  gsap.fromTo(
+                    pulseRing,
+                    { scale: 0.96, opacity: 0.65 },
+                    {
+                      scale: 1.14,
+                      opacity: 0,
+                      duration: 1.6,
+                      repeat: -1,
+                      ease: 'power1.out'
+                    }
+                  );
+                }
+              }
+            });
+          }
+        });
+
+        // 2E. Sequential Step Highlight + Horizontal Connector Bar
+        const stepCards = gsap.utils.toArray('.step-card');
+        const stepConnectorFill = document.getElementById('step-connector-fill');
+        if (stepCards.length > 0) {
+          const stepTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: '#step-flow',
+              start: 'top 88%',
+              once: true,
+              fastScrollEnd: true
+            }
+          });
+          stepTl.fromTo(
+            stepCards,
+            { opacity: 0.65, y: 4 },
+            {
+              opacity: 1,
+              borderColor: '#C85A28',
+              y: -2,
+              duration: 0.45,
+              stagger: 0.18,
+              ease: 'power2.out',
+              clearProps: 'opacity'
+            }
+          );
+          if (stepConnectorFill) {
+            stepTl.to(stepConnectorFill, {
+              scaleX: 1,
+              duration: 1.0,
+              ease: 'power2.out'
+            }, 0);
+          }
+        }
+
+        // 2F. Counter Up for 980, 32, 60
+        gsap.utils.toArray('.counter-up').forEach((el) => {
+          const target = parseInt(el.getAttribute('data-target') || '0', 10);
+          const obj = { val: 0 };
+          gsap.to(obj, {
+            val: target,
+            duration: 1.3,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              once: true,
+              fastScrollEnd: true
+            },
+            onUpdate: () => {
+              const rounded = Math.round(obj.val);
+              el.textContent = rounded >= 1000 ? rounded.toLocaleString('vi-VN') : String(rounded);
+            }
+          });
+        });
+
+        window.addEventListener('load', () => {
+          ScrollTrigger.refresh();
+          notifyParentHeight();
+        });
+      } else {
+        applyStaticFinalStates();
+        window.addEventListener('load', notifyParentHeight);
+      }
+      notifyParentHeight();
+    });
+  </script>
+</body>
+</html>
