@@ -277,35 +277,37 @@
 
     @media (min-width: 640px) {
       #hero-section {
-        aspect-ratio: 16 / 7;
+        aspect-ratio: 16 / 8;
         min-height: 0 !important;
-        padding: clamp(0.65rem, 1.5vw, 1.75rem) clamp(1rem, 2.5vw, 2.75rem);
-        gap: clamp(0.25rem, 0.85vw, 1rem);
+        padding: clamp(0.75rem, 1.8vw, 2.2rem) clamp(1.25rem, 2.8vw, 3rem);
+        gap: clamp(0.35rem, 1.05vw, 1.25rem);
       }
       #hero-section .hero-badge-inner {
-        padding: clamp(0.18rem, 0.35vw, 0.38rem) clamp(0.75rem, 1.4vw, 1.5rem);
+        padding: clamp(0.22rem, 0.42vw, 0.48rem) clamp(0.9rem, 1.6vw, 1.75rem);
       }
       #hero-section .hero-badge-text {
-        font-size: clamp(0.5rem, 0.72vw, 0.78rem);
+        font-size: clamp(0.56rem, 0.85vw, 0.9rem);
       }
       #hero-section .hero-title-wrap {
         margin-top: 0;
         margin-bottom: 0;
       }
       #hero-section .hero-bai3-row {
-        margin-bottom: clamp(0.1rem, 0.35vw, 0.45rem);
+        margin-bottom: clamp(0.15rem, 0.45vw, 0.55rem);
       }
       #hero-section .hero-bai3-text {
-        font-size: clamp(0.65rem, 1.1vw, 1.1rem);
+        font-size: clamp(0.75rem, 1.3vw, 1.3rem);
       }
       #hero-section .hero-gold-title {
-        font-size: clamp(1.3rem, 3.6vw, 3.7rem);
+        font-size: clamp(1.55rem, 4.3vw, 4.4rem);
+        padding: 0.18em 0.08em 0.14em;
       }
       #hero-section .hero-copper-subtitle {
-        font-size: clamp(0.85rem, 2.1vw, 2.15rem);
+        font-size: clamp(1rem, 2.5vw, 2.65rem);
+        padding: 0.2em 0.08em 0.14em;
       }
       #hero-section .hero-cards-wrap {
-        max-width: min(68%, 60rem);
+        max-width: min(86%, 74rem);
         margin-top: 0;
         margin-bottom: 0;
       }
@@ -353,7 +355,7 @@
   <!-- =========================================================
        0. HERO SECTION — PHƯƠNG ÁN 3: POSTER TẠP CHÍ & KHUNG ẢNH TRƯỢT
   ========================================================== -->
-  <section id="hero-section" class="hero-poster-bg relative min-h-[100svh] sm:min-h-0 sm:aspect-[16/7] w-full flex flex-col justify-center gap-4 overflow-hidden text-[#F4F5EE] px-4 py-9">
+  <section id="hero-section" class="hero-poster-bg relative min-h-[100svh] sm:min-h-0 sm:aspect-[16/8] w-full flex flex-col justify-center gap-4 overflow-hidden text-[#F4F5EE] px-4 py-9">
 
     <!-- Hình minh họa nền: Bản vẽ kỹ thuật cắt bổ ngòi đạn cận đích, UAV chiến thuật, đạn cao xạ 14,5mm & địa hình Việt Bắc -->
     <img id="hero-bg-illustration"
@@ -363,7 +365,7 @@
          fetchpriority="high"
          decoding="async"
          referrerpolicy="no-referrer"
-         class="absolute inset-0 w-full h-full object-cover object-center opacity-[0.26] sm:opacity-[0.30] pointer-events-none select-none">
+         class="absolute inset-0 w-full h-full object-cover object-center opacity-[0.28] sm:opacity-[0.34] pointer-events-none select-none">
 
     <!-- Lớp phủ tối nhẹ vùng tâm để tiêu đề vàng đồng và 3 khung ảnh nổi bật -->
     <div class="hero-poster-vignette pointer-events-none absolute inset-0"></div>
@@ -406,17 +408,17 @@
 
       <!-- H1: Hai sắc độ Vàng Đồng & Cam Hỏa Lực -->
       <h1 class="font-serif font-black uppercase tracking-[0.02em] overflow-visible">
-        <span class="hero-gold-title block text-[clamp(1.72rem,7.8vw,2.35rem)]/[1.18]">
+        <span class="hero-gold-title block text-[clamp(1.85rem,8.4vw,2.5rem)]/[1.18]">
           LÀNG QUÂN GIỚI
         </span>
-        <span class="hero-copper-subtitle block text-[clamp(1.1rem,4.7vw,1.5rem)]/[1.24] -mt-1.5 sm:-mt-2.5">
+        <span class="hero-copper-subtitle block text-[clamp(1.18rem,5vw,1.6rem)]/[1.24] -mt-1.5 sm:-mt-2.5">
           VÀ NHỮNG HỎA LỰC TÊN TUỔI!
         </span>
       </h1>
     </div>
 
     <!-- 3. BỘ 3 KHUNG ẢNH THẬT XẾP LỆCH TẦNG (PARALLAX 3D KHI CUỘN) -->
-    <div class="hero-cards-wrap relative z-20 max-w-6xl mx-auto w-full px-2 sm:px-4 mt-1 mb-1">
+    <div class="hero-cards-wrap relative z-20 max-w-6xl mx-auto w-full px-1 sm:px-4 mt-1 mb-1">
       <div class="grid grid-cols-2 sm:grid-cols-12 items-center gap-x-2.5 gap-y-0 sm:gap-0">
 
         <!-- ẢNH 1 (TRÁI - NGHIÊNG NHẸ -2.5deg): Toàn cảnh Z129 -->
@@ -439,7 +441,7 @@
         </figure>
 
         <!-- ẢNH 2 (GIỮA - TÂM ĐIỂM LỚN HƠN, NỔI TRÊN): Các sản phẩm nổi bật tại Z113 -->
-        <figure id="hero-card-center" class="col-span-2 order-1 sm:order-2 sm:col-span-4 z-20 w-[84%] sm:w-full mx-auto -mb-3 sm:mb-0 sm:scale-[1.08] hover:z-30 transition-all duration-500">
+        <figure id="hero-card-center" class="col-span-2 order-1 sm:order-2 sm:col-span-4 z-20 w-[88%] sm:w-full mx-auto -mb-3 sm:mb-0 sm:scale-[1.08] hover:z-30 transition-all duration-500">
           <div class="poster-photo-card cursor-pointer group"
                data-lightbox
                data-src="./public/Ca%CC%81c%20sa%CC%89n%20pha%CC%82%CC%89m%20no%CC%82%CC%89i%20ba%CC%A3%CC%82t%20ta%CC%A3i%20nha%CC%80%20ma%CC%81y%20z113.%20A%CC%89nh%20Hoa%CC%80ng%20Trie%CC%82%CC%80u_4.jpg"
