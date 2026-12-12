@@ -277,32 +277,35 @@
 
     @media (min-width: 640px) {
       #hero-section {
-        aspect-ratio: 16 / 9;
+        aspect-ratio: 16 / 7;
         min-height: 0 !important;
-        padding: clamp(1rem, 2.4vw, 3.25rem) clamp(1.25rem, 3vw, 3rem);
-        gap: clamp(0.45rem, 1.35vw, 1.75rem);
+        padding: clamp(0.65rem, 1.5vw, 1.75rem) clamp(1rem, 2.5vw, 2.75rem);
+        gap: clamp(0.25rem, 0.85vw, 1rem);
       }
       #hero-section .hero-badge-inner {
-        padding: clamp(0.25rem, 0.45vw, 0.5rem) clamp(0.85rem, 1.6vw, 1.75rem);
+        padding: clamp(0.18rem, 0.35vw, 0.38rem) clamp(0.75rem, 1.4vw, 1.5rem);
       }
       #hero-section .hero-badge-text {
-        font-size: clamp(0.56rem, 0.85vw, 0.875rem);
+        font-size: clamp(0.5rem, 0.72vw, 0.78rem);
       }
       #hero-section .hero-title-wrap {
         margin-top: 0;
         margin-bottom: 0;
       }
+      #hero-section .hero-bai3-row {
+        margin-bottom: clamp(0.1rem, 0.35vw, 0.45rem);
+      }
       #hero-section .hero-bai3-text {
-        font-size: clamp(0.75rem, 1.35vw, 1.25rem);
+        font-size: clamp(0.65rem, 1.1vw, 1.1rem);
       }
       #hero-section .hero-gold-title {
-        font-size: clamp(1.5rem, 4.3vw, 4.4rem);
+        font-size: clamp(1.3rem, 3.6vw, 3.7rem);
       }
       #hero-section .hero-copper-subtitle {
-        font-size: clamp(0.95rem, 2.6vw, 2.7rem);
+        font-size: clamp(0.85rem, 2.1vw, 2.15rem);
       }
       #hero-section .hero-cards-wrap {
-        max-width: min(82%, 72rem);
+        max-width: min(68%, 60rem);
         margin-top: 0;
         margin-bottom: 0;
       }
@@ -350,7 +353,7 @@
   <!-- =========================================================
        0. HERO SECTION — PHƯƠNG ÁN 3: POSTER TẠP CHÍ & KHUNG ẢNH TRƯỢT
   ========================================================== -->
-  <section id="hero-section" class="hero-poster-bg relative min-h-[100svh] sm:min-h-0 sm:aspect-video w-full flex flex-col justify-center gap-4 overflow-hidden text-[#F4F5EE] px-4 py-9">
+  <section id="hero-section" class="hero-poster-bg relative min-h-[100svh] sm:min-h-0 sm:aspect-[16/7] w-full flex flex-col justify-center gap-4 overflow-hidden text-[#F4F5EE] px-4 py-9">
 
     <!-- Hình minh họa nền: Bản vẽ kỹ thuật cắt bổ ngòi đạn cận đích, UAV chiến thuật, đạn cao xạ 14,5mm & địa hình Việt Bắc -->
     <img id="hero-bg-illustration"
@@ -393,7 +396,7 @@
     <!-- 2. CỤM TIÊU ĐỀ TRUNG TÂM -->
     <div class="hero-stagger hero-title-wrap relative z-10 max-w-5xl mx-auto text-center my-1 px-2 overflow-visible">
       <!-- BÀI 3 -->
-      <div class="flex items-center justify-center gap-3 sm:gap-4 mb-1 sm:mb-2">
+      <div class="hero-bai3-row flex items-center justify-center gap-3 sm:gap-4 mb-1 sm:mb-2">
         <span class="h-[1px] w-10 sm:w-20 lg:w-24 bg-gradient-to-r from-transparent to-[#D4AF6A]/80"></span>
         <span class="hero-bai3-text font-serif font-bold text-sm tracking-[0.22em] uppercase text-[#E8CB8B] py-0.5">
           BÀI 3
