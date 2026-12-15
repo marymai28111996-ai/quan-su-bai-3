@@ -27,15 +27,6 @@
             serif: ['"Merriweather"', 'Georgia', 'serif'],
             sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
             tech: ['"Chakra Petch"', 'monospace'],
-          },
-          colors: {
-            'z129-bg': '#EEF3EC',
-            'z113-bg': '#F5F1E8',
-            'forest-dark': '#1F3A2E',
-            'moss-warm': '#26392F',
-            'ink-primary': '#1B241E',
-            'ivory-text': '#F4F5EE',
-            'fire-copper': '#C85A28',
           }
         }
       }
@@ -49,12 +40,7 @@
   <style>
     :root {
       --bg-z129: #EEF3EC;
-      --bg-z113: #F5F1E8;
-      --forest: #1F3A2E;
-      --moss: #26392F;
       --ink: #1B241E;
-      --ivory: #F4F5EE;
-      --accent: #C85A28;
     }
 
     html {
@@ -69,6 +55,8 @@
       color: var(--ink);
       height: auto;
       overflow-x: hidden;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
       overflow-wrap: anywhere;
       word-break: break-word;
       -webkit-font-smoothing: antialiased;
@@ -76,37 +64,70 @@
 
     /* MacBook / Safari: prevent Grid & Flexbox children from blowing out columns */
     .grid > *,
-    .flex > * {
+    .flex > *,
+    figure,
+    aside,
+    blockquote {
       min-width: 0;
     }
 
-    /* Safe text wrapping for long URLs or unbroken strings */
+    /* Safari SVG transform origin safety */
+    svg,
+    svg * {
+      transform-box: fill-box;
+    }
+
+    /* Safe text wrapping for long URLs or unbroken strings (with Safari < 15.4 fallback) */
     p, figcaption, blockquote, h1, h2, h3, a {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
 
-    /* Safari fallback for backdrop-filter on lightbox */
+    blockquote p {
+      hyphens: none;
+      -webkit-hyphens: none;
+    }
+
+    /* Safari fallback for backdrop-filter on lightbox & hero badge */
     .lightbox-backdrop {
       background-color: rgba(27, 36, 30, 0.94);
       -webkit-backdrop-filter: blur(4px);
       backdrop-filter: blur(4px);
     }
 
+    .hero-badge-inner {
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+    }
+
     #lightbox {
       z-index: 9999;
     }
 
-    /* CMS iframe-resizer compatibility: avoid vh feedback loops & double scrollbars */
+    /* CMS iframe-resizer compatibility: avoid overflow-y: auto coercion & double scrollbars */
     html.is-embedded-iframe,
     html.is-embedded-iframe body {
       height: auto !important;
       min-height: 0 !important;
-      overflow-y: visible;
+      overflow: visible !important;
     }
 
-    html.is-embedded-iframe #hero-section {
-      min-height: 0 !important;
+    html.is-embedded-iframe #hero-section,
+    html.is-embedded-iframe #morph-container {
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 639px) {
+      #hero-section {
+        min-height: 64vh;
+        min-height: 64svh;
+      }
+      html.is-embedded-iframe #hero-section {
+        aspect-ratio: 4 / 3;
+        min-height: 360px !important;
+      }
     }
 
     html.is-embedded-iframe .hero-vh-cap {
@@ -114,6 +135,7 @@
     }
 
     html.is-embedded-iframe #lightbox-img {
+      max-height: 680px !important;
       max-height: min(76vh, 680px) !important;
     }
 
@@ -127,7 +149,8 @@
       border-radius: 0.75rem;
       background-color: #1B241E;
       isolation: isolate;
-      transform: translateZ(0);
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
     }
 
     .video-embed-frame iframe {
@@ -239,6 +262,7 @@
 
     .hero-gold-title {
       display: block;
+      color: #F2CE7E;
       background: linear-gradient(180deg, #FFF9E6 14%, #F2CE7E 54%, #C8943E 88%);
       background-clip: text;
       -webkit-background-clip: text;
@@ -246,11 +270,14 @@
       padding: 0.22em 0.08em 0.16em;
       line-height: 1.18 !important;
       overflow: visible;
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
       filter: drop-shadow(0 6px 22px rgba(7, 17, 12, 0.92)) drop-shadow(0 2px 6px rgba(7, 17, 12, 0.88));
     }
 
     .hero-copper-subtitle {
       display: block;
+      color: #EC7A41;
       background: linear-gradient(180deg, #FFB482 14%, #EC7A41 54%, #C45320 88%);
       background-clip: text;
       -webkit-background-clip: text;
@@ -258,13 +285,15 @@
       padding: 0.24em 0.08em 0.18em;
       line-height: 1.24 !important;
       overflow: visible;
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
       filter: drop-shadow(0 5px 18px rgba(7, 17, 12, 0.9)) drop-shadow(0 2px 5px rgba(7, 17, 12, 0.85));
     }
 
     #hero-section .hero-badge-text {
       white-space: nowrap;
-      font-size: clamp(0.49rem, 2.25vw, 0.72rem);
-      letter-spacing: clamp(0.03em, 0.14vw, 0.1em);
+      font-size: clamp(0.44rem, 2.05vw, 0.7rem);
+      letter-spacing: clamp(0.02em, 0.1vw, 0.08em);
     }
 
     @media (min-width: 640px) {
@@ -301,15 +330,59 @@
       }
     }
 
-    @media (max-width: 540px), (max-width: 743px) and (pointer: coarse) {
-      [data-lightbox] {
-        cursor: default !important;
+    #hero-bg-video,
+    #lightbox-img,
+    .shutter-reveal,
+    #nad7-focal-img,
+    #step-connector-fill {
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
+    }
+
+    #step-connector-fill {
+      -webkit-transform-origin: left center;
+      transform-origin: left center;
+    }
+
+    /* Prevent accidental image dragging, ghost selection, and stuck touch hover */
+    [data-lightbox],
+    #lightbox {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    [data-lightbox] {
+      touch-action: pan-y;
+    }
+
+    #lightbox button {
+      touch-action: manipulation;
+    }
+
+    [data-lightbox] img,
+    #lightbox-img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      -webkit-user-select: none;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      [data-lightbox]:hover img,
+      [data-lightbox]:active img {
+        -webkit-transform: translate3d(0, 0, 0) !important;
+        transform: translate3d(0, 0, 0) !important;
+      }
+      [data-lightbox]:hover span {
+        opacity: 0 !important;
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
+    @media (max-width: 540px), (max-width: 743px) and (pointer: coarse) {
+      [data-lightbox] {
+        cursor: default !important;
       }
     }
   </style>
@@ -377,7 +450,7 @@
   <!-- =========================================================
        MAIN SCROLL MORPH CONTAINER (#EEF3EC -> #F5F1E8)
   ========================================================== -->
-  <main id="morph-container" class="bg-[#EEF3EC] text-[#1B241E] transition-colors duration-700">
+  <main id="morph-container" class="bg-[#EEF3EC] text-[#1B241E]">
 
     <!-- =======================================================
          SAPO (Trên nền #EEF3EC, cỡ 20px, căn đều 2 bên)
@@ -385,7 +458,7 @@
     <section id="sapo" class="pt-14 pb-10 px-5 sm:px-8">
       <div class="article-col border-t-2 border-[#C85A28] pt-8">
         <p class="sapo-text font-medium text-[#1B241E]">
-          Có những sản phẩm của ngành quân giới nằm gọn trong lòng bàn tay nhưng lại đòi hỏi nhiều năm nghiên cứu, thử nghiệm và kiểm chứng. Tại thung lũng xanh Z129 và “thung lũng đạn” Z113, trí tuệ, sức sáng tạo và sự bền bỉ của các thế hệ kỹ sư, công nhân quân giới đang góp phần hiện thực hóa mục tiêu tự chủ hỏa lực - yếu tố quan trọng bảo đảm sức mạnh chiến đấu và khả năng chủ động của quân đội trong mọi tình huống.
+          Có những sản phẩm của ngành quân giới nằm gọn trong lòng bàn tay nhưng lại đòi hỏi nhiều năm nghiên cứu, thử nghiệm và kiểm chứng. Tại "thung lũng xanh" Z129 và “thung lũng đạn” Z113, trí tuệ, sức sáng tạo và sự bền bỉ của các thế hệ kỹ sư, công nhân quân giới đang góp phần hiện thực hóa mục tiêu tự chủ hỏa lực - yếu tố quan trọng bảo đảm sức mạnh chiến đấu và khả năng chủ động của quân đội trong mọi tình huống.
         </p>
       </div>
     </section>
@@ -514,7 +587,7 @@
             <!-- Tâm điểm phóng đại -->
             <figure class="lg:col-span-6 flex flex-col">
               <div class="shutter-reveal flex-1 overflow-hidden rounded-xl border border-[#C85A28]/50 shadow-xl cursor-pointer group relative" data-lightbox data-src="./public/Cho%CC%82%CC%81t%20qua%CC%81n%20ti%CC%81nh%20ngo%CC%80i%20a%CC%81p%20%C4%91ie%CC%A3%CC%82n%20NAD7.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U5.jpg" data-caption="Chốt quán tính ngòi áp điện NAD7 tại Nhà máy Z129. Ảnh: HOÀNG TRIỀU">
-                <img id="nad7-focal-img" src="./public/Cho%CC%82%CC%81t%20qua%CC%81n%20ti%CC%81nh%20ngo%CC%80i%20a%CC%81p%20%C4%91ie%CC%A3%CC%82n%20NAD7.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U5.jpg" width="1500" height="1000" alt="Chốt quán tính ngòi áp điện NAD7" loading="lazy" decoding="async" class="w-full h-full min-h-[280px] object-cover group-hover:scale-[1.03] transition-transform duration-500">
+                <img id="nad7-focal-img" src="./public/Cho%CC%82%CC%81t%20qua%CC%81n%20ti%CC%81nh%20ngo%CC%80i%20a%CC%81p%20%C4%91ie%CC%A3%CC%82n%20NAD7.%20A%CC%89nh%20HOA%CC%80NG%20TRIE%CC%82%CC%80U5.jpg" width="1500" height="1000" alt="Chốt quán tính ngòi áp điện NAD7" loading="lazy" decoding="async" class="w-full h-full min-h-[280px] object-cover">
               </div>
               <figcaption class="mt-2.5 text-xs sm:text-sm text-[#F4F5EE]/80">
                 Chốt quán tính ngòi áp điện NAD7. Ảnh: HOÀNG TRIỀU
@@ -1051,16 +1124,16 @@
           </div>
 
           <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="step-card bg-[#FBF9F4] border border-[#1B241E]/15 rounded-xl p-4 transition-all duration-300 shadow-sm flex items-center">
+            <div class="step-card bg-[#FBF9F4] border border-[#1B241E]/15 rounded-xl p-4 transition-colors duration-300 shadow-sm flex items-center">
               <p class="font-sans font-semibold text-sm text-[#1B241E]">Lắp bộ lửa vào vỏ liều</p>
             </div>
-            <div class="step-card bg-[#FBF9F4] border border-[#1B241E]/15 rounded-xl p-4 transition-all duration-300 shadow-sm flex items-center">
+            <div class="step-card bg-[#FBF9F4] border border-[#1B241E]/15 rounded-xl p-4 transition-colors duration-300 shadow-sm flex items-center">
               <p class="font-sans font-semibold text-sm text-[#1B241E]">Cân, đổ thuốc phóng vào vỏ liều và lắp đầu đạn với vỏ liều</p>
             </div>
-            <div class="step-card bg-[#FBF9F4] border border-[#1B241E]/15 rounded-xl p-4 transition-all duration-300 shadow-sm flex items-center">
+            <div class="step-card bg-[#FBF9F4] border border-[#1B241E]/15 rounded-xl p-4 transition-colors duration-300 shadow-sm flex items-center">
               <p class="font-sans font-semibold text-sm text-[#1B241E]">Hoàn chỉnh lắp ngòi vào viên đạn</p>
             </div>
-            <div class="step-card bg-[#FBF9F4] border border-[#1B241E]/15 rounded-xl p-4 transition-all duration-300 shadow-sm flex items-center">
+            <div class="step-card bg-[#FBF9F4] border border-[#1B241E]/15 rounded-xl p-4 transition-colors duration-300 shadow-sm flex items-center">
               <p class="font-sans font-semibold text-sm text-[#1B241E]">Bao gói và bảo quản</p>
             </div>
           </div>
@@ -1265,7 +1338,7 @@
   ========================================================== -->
   <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#1B241E]/95 lightbox-backdrop p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
     <div id="lightbox-counter" class="absolute top-4 left-4 sm:top-6 sm:left-6 px-3.5 py-1.5 rounded-full bg-[#1F3A2E]/90 border border-[#F4F5EE]/20 text-[#F4F5EE] font-tech text-xs font-bold tracking-widest uppercase">
-      1 / 69
+      1 / 68
     </div>
     <button id="lightbox-close" type="button" aria-label="Đóng ảnh" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-[#1F3A2E] border border-[#F4F5EE]/25 text-[#F4F5EE] hover:bg-[#C85A28] hover:border-[#C85A28] flex items-center justify-center transition-colors cursor-pointer z-10">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -1381,7 +1454,7 @@
         ro.observe(document.body);
       }
 
-      // 0. Ensure muted hero background video auto-plays cleanly across Safari / Chrome / file://
+      // 0. Ensure muted hero background video auto-plays cleanly across Safari / Chrome / iOS bfcache / file://
       const heroBgVideo = document.getElementById('hero-bg-video');
       if (heroBgVideo) {
         heroBgVideo.muted = true;
@@ -1390,14 +1463,20 @@
         const posterOrig = heroBgVideo.getAttribute('poster');
         if (posterOrig) heroBgVideo.setAttribute('poster', resolveImageUrl(posterOrig));
         const tryPlayHeroVideo = () => {
-          const p = heroBgVideo.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
+          if (heroBgVideo.paused) {
+            const p = heroBgVideo.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
         };
         if (heroBgVideo.readyState >= 2) {
           tryPlayHeroVideo();
         } else {
           heroBgVideo.addEventListener('canplay', tryPlayHeroVideo, { once: true });
         }
+        window.addEventListener('pageshow', tryPlayHeroVideo);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) tryPlayHeroVideo();
+        });
         tryPlayHeroVideo();
       }
 
@@ -1447,7 +1526,7 @@
           if (img.dataset.fallbackApplied) return;
           img.dataset.fallbackApplied = '1';
 
-          if (img.id === 'hero-bg-illustration' || img.getAttribute('aria-hidden') === 'true' || img.id === 'lightbox-img') {
+          if (img.getAttribute('aria-hidden') === 'true' || img.id === 'lightbox-img') {
             img.style.opacity = '0';
             return;
           }
@@ -1539,19 +1618,26 @@
         if (!isEmbeddedIframe) document.body.style.overflow = '';
       };
 
-      window.addEventListener('resize', () => {
+      const handleViewportChange = () => {
         if (isMobileViewport() && lightbox && !lightbox.classList.contains('hidden')) {
           closeLightbox();
         }
-      });
+        notifyParentHeight();
+      };
+      window.addEventListener('resize', handleViewportChange, { passive: true });
+      window.addEventListener('orientationchange', handleViewportChange, { passive: true });
 
       galleryItems.forEach((item, idx) => {
+        item.el.addEventListener('dragstart', (e) => e.preventDefault());
         item.el.addEventListener('click', () => {
           if (isMobileViewport()) return;
           openLightboxAt(idx);
         });
       });
 
+      if (lightboxImg) {
+        lightboxImg.addEventListener('dragstart', (e) => e.preventDefault());
+      }
       if (lightboxPrev) {
         lightboxPrev.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -1570,14 +1656,24 @@
           if (e.target === lightbox) closeLightbox();
         });
 
-        // Mobile touch-swipe support
+        // Mobile touch-swipe support (ignores pinch-zoom & vertical scroll gestures)
         let touchStartX = 0;
+        let touchStartY = 0;
+        let isSingleTouch = false;
         lightbox.addEventListener('touchstart', (e) => {
-          touchStartX = e.changedTouches[0].screenX;
+          if (e.touches && e.touches.length === 1) {
+            isSingleTouch = true;
+            touchStartX = e.touches[0].screenX;
+            touchStartY = e.touches[0].screenY;
+          } else {
+            isSingleTouch = false;
+          }
         }, { passive: true });
         lightbox.addEventListener('touchend', (e) => {
+          if (!isSingleTouch || !e.changedTouches || e.changedTouches.length !== 1) return;
           const deltaX = e.changedTouches[0].screenX - touchStartX;
-          if (Math.abs(deltaX) > 48) {
+          const deltaY = e.changedTouches[0].screenY - touchStartY;
+          if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
             renderLightboxSlide(currentLightboxIdx + (deltaX < 0 ? 1 : -1));
           }
         }, { passive: true });
@@ -1589,39 +1685,145 @@
         else if (e.key === 'ArrowRight') renderLightboxSlide(currentLightboxIdx + 1);
       });
 
-      // Helper to display final static states cleanly (reduced motion, no GSAP, or full-height CMS iframe)
-      const applyStaticFinalStates = () => {
-        document.querySelectorAll('.counter-up').forEach((el) => {
-          const target = parseInt(el.getAttribute('data-target') || '0', 10);
-          el.textContent = target >= 1000 ? target.toLocaleString('vi-VN') : String(target);
-        });
+      // GPU-safe reveal helpers (ensure zero stuck opacity: 0 across Safari, WebView, and CMS iframes)
+      const setGpuTransform = (el, transformValue) => {
+        if (!el) return;
+        el.style.webkitTransform = transformValue;
+        el.style.transform = transformValue;
+      };
+
+      const revealShutterElement = (el) => {
+        if (!el || el.dataset.revealed === '1') return;
+        el.dataset.revealed = '1';
+        el.style.opacity = '1';
+        el.style.webkitClipPath = 'inset(0% 0% 0% 0%)';
+        el.style.clipPath = 'inset(0% 0% 0% 0%)';
+        setGpuTransform(el, 'translate3d(0, 0, 0)');
+      };
+
+      const revealStepFlow = () => {
         document.querySelectorAll('.step-card').forEach((el) => {
           el.style.opacity = '1';
           el.style.borderColor = '#C85A28';
+          setGpuTransform(el, 'translate3d(0, -2px, 0)');
         });
         const connector = document.getElementById('step-connector-fill');
-        if (connector) connector.style.transform = 'scaleX(1)';
-        document.querySelectorAll('.svg-draw-circle').forEach((el) => {
-          el.style.strokeDashoffset = '0';
-        });
+        if (connector) {
+          setGpuTransform(connector, 'translate3d(0, 0, 0) scaleX(1)');
+        }
       };
 
-      // 2. GSAP + ScrollTrigger Scrollytelling (with fail-safe & CMS iframe guard)
-      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const isFullHeightIframe = isEmbeddedIframe && (document.documentElement.scrollHeight <= window.innerHeight + 120);
+      const applyStaticFinalStates = () => {
+        document.querySelectorAll('.hero-stagger').forEach((el) => {
+          el.style.opacity = '1';
+          setGpuTransform(el, 'translate3d(0, 0, 0)');
+        });
+        document.querySelectorAll('.shutter-reveal').forEach(revealShutterElement);
+        const nad7Img = document.getElementById('nad7-focal-img');
+        if (nad7Img) setGpuTransform(nad7Img, 'translate3d(0, 0, 0)');
+        revealStepFlow();
+      };
 
-      if (window.gsap && window.ScrollTrigger && !prefersReducedMotion && !isFullHeightIframe) {
+      // IntersectionObserver + passive scroll fallback so fast scroll, WebView & iframe never hide elements
+      const setupVisibilitySafetyFallback = (useCssTransition) => {
+        const shutterEls = Array.from(document.querySelectorAll('.shutter-reveal'));
+        const stepFlowEl = document.getElementById('step-flow');
+        if (useCssTransition) {
+          shutterEls.forEach((el) => {
+            el.style.opacity = '0.78';
+            el.style.webkitClipPath = 'inset(6% 0% 6% 0%)';
+            el.style.clipPath = 'inset(6% 0% 6% 0%)';
+            el.style.transition = 'opacity 0.65s ease-out, clip-path 0.65s ease-out, -webkit-clip-path 0.65s ease-out, transform 0.65s ease-out, -webkit-transform 0.65s ease-out';
+          });
+        }
+
+        const isVisibleOrPassed = (el) => {
+          if (!el) return false;
+          const rect = el.getBoundingClientRect();
+          const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+          return useCssTransition ? (rect.top <= vh * 1.02) : (rect.top <= vh * 0.55 || rect.bottom <= 0);
+        };
+
+        const sweepVisibleElements = () => {
+          shutterEls.forEach((el) => {
+            if (el.dataset.revealed !== '1' && isVisibleOrPassed(el)) {
+              revealShutterElement(el);
+            }
+          });
+          if (stepFlowEl && stepFlowEl.dataset.revealed !== '1' && isVisibleOrPassed(stepFlowEl)) {
+            stepFlowEl.dataset.revealed = '1';
+            revealStepFlow();
+          }
+        };
+
+        if (typeof IntersectionObserver === 'function') {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+              if (!entry.isIntersecting && entry.boundingClientRect.top > vh) return;
+              if (!useCssTransition && entry.boundingClientRect.top > 0) {
+                window.setTimeout(() => {
+                  if (entry.target.dataset.revealed !== '1' && isVisibleOrPassed(entry.target)) {
+                    if (entry.target.id === 'step-flow') {
+                      entry.target.dataset.revealed = '1';
+                      revealStepFlow();
+                    } else {
+                      revealShutterElement(entry.target);
+                    }
+                  }
+                }, 900);
+                observer.unobserve(entry.target);
+                return;
+              }
+              if (entry.target.id === 'step-flow') {
+                entry.target.dataset.revealed = '1';
+                revealStepFlow();
+              } else {
+                revealShutterElement(entry.target);
+              }
+              observer.unobserve(entry.target);
+            });
+          }, { rootMargin: '80px 0px', threshold: 0.01 });
+
+          shutterEls.forEach((el) => observer.observe(el));
+          if (stepFlowEl) observer.observe(stepFlowEl);
+        }
+
+        window.addEventListener('scroll', sweepVisibleElements, { passive: true });
+        window.addEventListener('load', sweepVisibleElements, { passive: true });
+        sweepVisibleElements();
+      };
+
+      // 2. GSAP + ScrollTrigger Scrollytelling (active on all devices regardless of OS reduced-motion setting)
+      const checkFullHeightIframe = () => isEmbeddedIframe && (document.documentElement.scrollHeight <= window.innerHeight + 120);
+      const isFullHeightIframe = checkFullHeightIframe();
+
+      if (window.gsap && window.ScrollTrigger && !isFullHeightIframe) {
         gsap.registerPlugin(ScrollTrigger);
 
-        // 2A. Hero Title Entrance
+        // 2A. Hero Title Entrance (with safety timer so hero text never remains hidden)
         gsap.from('.hero-stagger', {
           y: 22,
           opacity: 0,
           duration: 0.85,
           stagger: 0.14,
           ease: 'power3.out',
-          clearProps: 'transform,opacity'
+          force3D: true,
+          clearProps: 'transform,opacity',
+          onComplete: () => {
+            document.querySelectorAll('.hero-stagger').forEach((el) => {
+              el.style.opacity = '1';
+            });
+          }
         });
+        window.setTimeout(() => {
+          document.querySelectorAll('.hero-stagger').forEach((el) => {
+            if (parseFloat(window.getComputedStyle(el).opacity) < 0.99) {
+              el.style.opacity = '1';
+              setGpuTransform(el, 'translate3d(0, 0, 0)');
+            }
+          });
+        }, 1600);
 
         // 2B. Scroll Background Morph: #EEF3EC (Z129) -> #F5F1E8 (Z113)
         const morphContainer = document.getElementById('morph-container');
@@ -1652,10 +1854,12 @@
               duration: 0.7,
               stagger: 0.07,
               ease: 'power2.out',
-              clearProps: 'clipPath,opacity',
+              force3D: true,
+              clearProps: 'clipPath,opacity,transform',
+              onComplete: () => items.forEach((el) => { el.dataset.revealed = '1'; }),
               scrollTrigger: {
                 trigger: grid,
-                start: 'top 90%',
+                start: 'top 92%',
                 once: true,
                 fastScrollEnd: true
               }
@@ -1673,10 +1877,12 @@
               opacity: 1,
               duration: 0.8,
               ease: 'power2.out',
-              clearProps: 'clipPath,opacity',
+              force3D: true,
+              clearProps: 'clipPath,opacity,transform',
+              onComplete: () => { box.dataset.revealed = '1'; },
               scrollTrigger: {
                 trigger: box,
-                start: 'top 90%',
+                start: 'top 92%',
                 once: true,
                 fastScrollEnd: true
               }
@@ -1684,7 +1890,7 @@
           );
         });
 
-        // 2D. Microscope Zoom on NAD7 Focal Image + Micro-Precision SVG Draw & Pulse (0,05mm)
+        // 2D. Microscope Zoom on NAD7 Focal Image
         const nad7FocalImg = document.getElementById('nad7-focal-img');
         if (nad7FocalImg) {
           gsap.fromTo(
@@ -1693,6 +1899,7 @@
             {
               scale: 1,
               ease: 'none',
+              force3D: true,
               scrollTrigger: {
                 trigger: nad7FocalImg,
                 start: 'top 85%',
@@ -1703,64 +1910,18 @@
           );
         }
 
-        gsap.utils.toArray('.micro-zoom-card').forEach((card) => {
-          const circle = card.querySelector('.svg-draw-circle');
-          const pulseRing = card.querySelector('.svg-pulse-ring');
-          gsap.fromTo(
-            card,
-            { scale: 0.96, opacity: 0.75 },
-            {
-              scale: 1,
-              opacity: 1,
-              duration: 0.65,
-              ease: 'power2.out',
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 90%',
-                once: true,
-                fastScrollEnd: true
-              }
-            }
-          );
-          if (circle) {
-            gsap.to(circle, {
-              strokeDashoffset: 0,
-              duration: 1.2,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 90%',
-                once: true,
-                fastScrollEnd: true
-              },
-              onComplete: () => {
-                if (pulseRing) {
-                  gsap.fromTo(
-                    pulseRing,
-                    { scale: 0.96, opacity: 0.65 },
-                    {
-                      scale: 1.14,
-                      opacity: 0,
-                      duration: 1.6,
-                      repeat: -1,
-                      ease: 'power1.out'
-                    }
-                  );
-                }
-              }
-            });
-          }
-        });
-
         // 2E. Sequential Step Highlight + Horizontal Connector Bar
         const stepCards = gsap.utils.toArray('.step-card');
         const stepConnectorFill = document.getElementById('step-connector-fill');
+        const stepFlowNode = document.getElementById('step-flow');
         if (stepCards.length > 0) {
           const stepTl = gsap.timeline({
+            onComplete: () => {
+              if (stepFlowNode) stepFlowNode.dataset.revealed = '1';
+            },
             scrollTrigger: {
               trigger: '#step-flow',
-              start: 'top 88%',
+              start: 'top 90%',
               once: true,
               fastScrollEnd: true
             }
@@ -1775,6 +1936,7 @@
               duration: 0.45,
               stagger: 0.18,
               ease: 'power2.out',
+              force3D: true,
               clearProps: 'opacity'
             }
           );
@@ -1782,39 +1944,35 @@
             stepTl.to(stepConnectorFill, {
               scaleX: 1,
               duration: 1.0,
-              ease: 'power2.out'
+              ease: 'power2.out',
+              force3D: true
             }, 0);
           }
         }
 
-        // 2F. Counter Up for 980, 32, 60
-        gsap.utils.toArray('.counter-up').forEach((el) => {
-          const target = parseInt(el.getAttribute('data-target') || '0', 10);
-          const obj = { val: 0 };
-          gsap.to(obj, {
-            val: target,
-            duration: 1.3,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 90%',
-              once: true,
-              fastScrollEnd: true
-            },
-            onUpdate: () => {
-              const rounded = Math.round(obj.val);
-              el.textContent = rounded >= 1000 ? rounded.toLocaleString('vi-VN') : String(rounded);
-            }
-          });
-        });
+        // Passive scroll + IntersectionObserver safety guard even while GSAP is active
+        setupVisibilitySafetyFallback(false);
 
-        window.addEventListener('load', () => {
-          ScrollTrigger.refresh();
+        const syncIframeMotionMode = () => {
+          if (checkFullHeightIframe()) {
+            ScrollTrigger.getAll().forEach((st) => st.kill());
+            applyStaticFinalStates();
+          } else {
+            ScrollTrigger.refresh();
+          }
           notifyParentHeight();
-        });
-      } else {
+        };
+
+        window.addEventListener('load', syncIframeMotionMode, { passive: true });
+        if (isEmbeddedIframe) {
+          window.addEventListener('resize', syncIframeMotionMode, { passive: true });
+        }
+      } else if (isFullHeightIframe) {
         applyStaticFinalStates();
-        window.addEventListener('load', notifyParentHeight);
+        window.addEventListener('load', notifyParentHeight, { passive: true });
+      } else {
+        setupVisibilitySafetyFallback(true);
+        window.addEventListener('load', notifyParentHeight, { passive: true });
       }
       notifyParentHeight();
     });
